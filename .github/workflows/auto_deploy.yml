@@ -52,8 +52,19 @@ jobs:
         shell: pwsh
         run: '& "$env:RUNNER_TEMP/ukagaka-developer/skills/ukagaka-developer/scripts/build-site.ps1" -OutDir build/site -GhostRoot $env:GITHUB_WORKSPACE'
 
-      # The same nar is also put on GitHub Releases (see the release job)
-      - name: keep the nar for the release
+      - name: build the nar of the balloon
+        # slapstick_navy_base.nar (the ghost, with the balloon bundled) is made by build-site.ps1. The balloon (slapstick_dock)
+        # is also distributed alone, so its own nar is made here. build-nar.ps1 only takes the root of a ghost, so git archive
+        # writes the tracked files of the folder as a zip, with its install.txt at the top.
+        # It goes next to slapstick_navy_base.nar and is published on Pages and on Releases like it.
+        shell: bash
+        run: |
+          git archive --format=zip -o build/site/slapstick_navy_base-balloon.nar HEAD:slapstick_dock
+          # the plain index.html of build-site.ps1 only links slapstick_navy_base.nar
+          printf '<p><a href="slapstick_navy_base-balloon.nar">slapstick_navy_base-balloon.nar</a></p>\n' >> build/site/index.html
+
+      # The same nars are also put on GitHub Releases (see the release job)
+      - name: keep the nars for the release
         uses: actions/upload-artifact@v4
         with:
           name: nar
@@ -99,8 +110,8 @@ jobs:
           name: nar
           path: release
 
-      # Keep exactly one release (tag "latest") holding only the newest nar: delete the previous one together with its
-      # tag, then create it again. The asset keeps the same file name, so
+      # Keep exactly one release (tag "latest") holding only the newest nars: delete the previous one together with its
+      # tag, then create it again. The assets keep the same file names, so
       # https://github.com/<owner>/<repo>/releases/latest/download/<name>.nar never changes.
       # The notes are in English and in Japanese.
       - name: replace the release
@@ -113,6 +124,7 @@ jobs:
           | File | English | 日本語 |
           |---|---|---|
           | slapstick_navy_base.nar | The ghost "鎮守府の不可思議な日常" (the balloon is bundled) | ゴースト本体(バルーン同梱) |
+          | slapstick_navy_base-balloon.nar | The balloon "Slapstick Dock" alone | バルーン「Slapstick Dock」単体 |
 
           Older files are removed on every deploy. The download URLs do not change.
           古いファイルはデプロイのたびに削除されます。ダウンロード URL は変わりません。

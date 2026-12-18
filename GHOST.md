@@ -89,7 +89,7 @@
 ## 配布の仕組み
 
 - push → `auto check` が通る → `auto deploy`（`.github/workflows/auto_deploy.yml`）が、`build-site.ps1` でサイトを作って Pages に出す。nar は Releases（タグ `latest`）にも置く
-- nar は `slapstick_navy_base.nar`（バルーン同梱のゴースト本体。`build-site.ps1` が作る）
+- nar は 2 つ。`slapstick_navy_base.nar`（バルーン同梱のゴースト本体。`build-site.ps1` が作る）と、`slapstick_navy_base-balloon.nar`（バルーン slapstick_dock 単体）。単体の nar は `build-nar.ps1` がゴーストのルートしか受け付けないので、`git archive --format=zip` で `slapstick_dock/` の追跡ファイルを zip にして作る（`install.txt` が最上位に来る）
 - バルーンは自前の更新ファイルを持つ（`slapstick_dock/descript.txt` に自前の `homeurl`）。`.updateignore` の `/slapstick_dock/` で、ゴーストの更新ファイルからは外している。更新ファイルは Pages の `slapstick_dock/` に出る
 
 ## 独自のルール
