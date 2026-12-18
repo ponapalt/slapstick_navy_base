@@ -8,7 +8,7 @@
 - 名前（`ghost/master/descript.txt` の `name`）: 鎮守府の不可思議な日常（インストール先のフォルダ名は `slapstick_navy_base`）
 - キャラクター（`sakura.name` / `kero.name`）: `\0` は秘書艦、`\1` は愉快な艦娘たち。どちらも固定のキャラクターではなく、艦娘の表（`aya_flagship_table.txt`）にいる艦娘が、そのときの秘書艦や話し相手になる
 - 作者（`craftman` / `craftmanw`）: Team "Debuggable Fleet"（蟲永多造船所）。連絡先は `craftmanurl`
-- 配布先・ネットワーク更新の URL: ゴーストは http://ms.shillest.net/ghost/slapstick_navy_base/ （`homeurl`）、同梱バルーン slapstick_dock は http://ms.shillest.net/balloon/slapstick_dock/
+- 配布先・ネットワーク更新の URL: ゴーストは https://ponadocs.shillest.net/slapstick_navy_base/ （GitHub Pages）、同梱バルーン slapstick_dock は https://ponadocs.shillest.net/slapstick_navy_base/slapstick_dock/
 - 元にしたテンプレートやゴースト: 簡易記法は「あやりりす/EX」（`aya_lilith*.dic`。yaya-dic の `aya_lilith` を古い版のまま取り込んだもので、`system/` の submodule のものは読んでいない）。艦娘の仕組みは、このゴースト独自の「Operation NavyBase」（`aya_flagship.txt`）
 - SHIORI: YAYA（`yaya.dll` 6.08.11.0、Tc608-11 = 600 系）。辞書、SHIORI の入出力、ファイル、セーブデータの文字コードは UTF-8（`ghost/master/yaya.txt` の `charset.*`）。`charset.save.old` と `charset.extension` だけ Shift_JIS（理由は `yaya.txt` のコメント）
 - YAYA の仕様書: https://yaya-shiori.github.io/yaya-docs/ （文法と関数は推測で書かず、ここで確かめる）
@@ -86,6 +86,14 @@
 - トークは `ランダムトーク通常 : array` のような関数の中に、`<<'` と `'>>` で囲んで並べる
 - 注意: 簡易記法の細かい約束は、推測で書かない。足すときは近くの既存のトークに合わせる。語尾、一人称、呼び方は、艦娘の表から取る
 
+## 配布の仕組み
+
+- push → `auto check` が通る → `auto deploy`（`.github/workflows/auto_deploy.yml`）が、`build-site.ps1` でサイトを作って Pages に出す。nar は Releases（タグ `latest`）にも置く
+- nar は `slapstick_navy_base.nar`（バルーン同梱のゴースト本体。`build-site.ps1` が作る）
+- バルーンは自前の更新ファイルを持つ（`slapstick_dock/descript.txt` に自前の `homeurl`）。`.updateignore` の `/slapstick_dock/` で、ゴーストの更新ファイルからは外している。更新ファイルは Pages の `slapstick_dock/` に出る
+
 ## 独自のルール
 
-- `ghost/master/descript.txt` の `ballon,slapstick_dock` は、`balloon` のつづりの誤りの可能性がある（直すとゴーストが slapstick_dock で始まるようになる。未対応）
+- `ghost/master/descript.txt` の `homeurl`、`yaya_string.txt` の `On_homeurl`、`slapstick_dock/descript.txt` の `homeurl`、`.ukagaka/descript.txt` の `homeurl` は、配布先 URL（上の「このゴーストについて」）をそろえる。ゴーストの起動中は `On_homeurl` が優先される
+- 以前の配布先（http://ms.shillest.net/ghost/slapstick_navy_base/ と http://ms.shillest.net/balloon/slapstick_dock/）から更新している利用者がいる。移るまでは、旧配布先の更新ファイルを残す（`references/workflows/pages.md` の「homeurl を移す」）。この作業はサーバ側の設定で、このリポジトリには含めない
+- 古い `ghost/master/descript.txt` の `ballon,slapstick_dock` は、`balloon` のつづりの誤りの可能性がある（直すとゴーストが slapstick_dock で始まるようになる。未対応）

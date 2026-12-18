@@ -17,5 +17,5 @@ shiori,yaya.dll
 
 ballon,slapstick_dock
 
-homeurl,http://ms.shillest.net/ghost/slapstick_navy_base/
+homeurl,https://ponadocs.shillest.net/slapstick_navy_base/
 

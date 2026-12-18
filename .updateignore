@@ -4,3 +4,6 @@ include:.narignore
 
 # delete.txt is needed by network updates
 !/delete.txt
+
+# The balloon has its own update files (slapstick_dock/descript.txt has its own homeurl); build-site.ps1 stops if they are in the list of the ghost
+/slapstick_dock/

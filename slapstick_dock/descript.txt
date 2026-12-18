@@ -72,5 +72,5 @@ communicatebox.y,21
 communicatebox.width,383
 communicatebox.height,22
 
-homeurl,http://ms.shillest.net/balloon/slapstick_dock/
+homeurl,https://ponadocs.shillest.net/slapstick_navy_base/slapstick_dock/
 
