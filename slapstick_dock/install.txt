@@ -1,3 +1,4 @@
+charset,UTF-8
 type,balloon
 name,Slapstick Dock
 directory,slapstick_dock
