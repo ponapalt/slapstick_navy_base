@@ -1,0 +1,31 @@
+# SVN の svn:ignore を引き継いだもの(フォルダごとの指定は、そのフォルダに固定している)に、
+# 配布用ファイルの生成物と、SSP や YAYA が実行時に作るファイルを足した。
+
+# scripts/build-nar.ps1、scripts/build-site.ps1 の出力と、配布用ファイル
+/build/
+*.nar
+updates.txt
+updates2.dau
+
+# SSP が作る画像のキャッシュ、エクスプローラが作るファイル
+*.spx
+Thumbs.db
+
+# ghost root
+/ngm.dat
+
+# ghost/master
+/ghost/master/*.bak
+/ghost/master/*.cfg
+/ghost/master/*.log
+/ghost/master/ssp_shiori_log.txt
+/ghost/master/dump.txt
+/ghost/master/profile/
+/ghost/master/var/
+
+# shell/master
+/shell/master/*.bak
+/shell/master/profile/
+
+# balloon (slapstick_dock)
+/slapstick_dock/profile/
