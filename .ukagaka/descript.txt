@@ -6,7 +6,7 @@ sakura.name,秘書艦
 kero.name,愉快な艦娘たち
 has_terms,0
 craftman,Team "Debuggable Fleet"
-craftmanurl,http://navy.shillest.net/
+craftmanurl,https://github.com/ponapalt/slapstick_navy_base
 homeurl,https://ponadocs.shillest.net/slapstick_navy_base/
 languages,Japanese
 tags,fan-work,female

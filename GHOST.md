@@ -7,7 +7,7 @@
 
 - 名前（`ghost/master/descript.txt` の `name`）: 鎮守府の不可思議な日常（インストール先のフォルダ名は `slapstick_navy_base`）
 - キャラクター（`sakura.name` / `kero.name`）: `\0` は秘書艦、`\1` は愉快な艦娘たち。どちらも固定のキャラクターではなく、艦娘の表（`aya_flagship_table.txt`）にいる艦娘が、そのときの秘書艦や話し相手になる
-- 作者（`craftman` / `craftmanw`）: Team "Debuggable Fleet"（蟲永多造船所）。連絡先は `craftmanurl`
+- 作者（`craftman` / `craftmanw`）: Team "Debuggable Fleet"（蟲永多造船所）。連絡先は https://github.com/ponapalt/slapstick_navy_base （`craftmanurl`。`readme.txt` には以前の連絡先 http://navy.shillest.net/ が書いてある）
 - 配布先・ネットワーク更新の URL: ゴーストは https://ponadocs.shillest.net/slapstick_navy_base/ （GitHub Pages）、同梱バルーン slapstick_dock は https://ponadocs.shillest.net/slapstick_navy_base/slapstick_dock/
 - 元にしたテンプレートやゴースト: 簡易記法は「あやりりす/EX」（`aya_lilith*.dic`。yaya-dic の `aya_lilith` を古い版のまま取り込んだもので、`system/` の submodule のものは読んでいない）。艦娘の仕組みは、このゴースト独自の「Operation NavyBase」（`aya_flagship.txt`）
 - SHIORI: YAYA（`yaya.dll` 6.08.11.0、Tc608-11 = 600 系）。辞書、SHIORI の入出力、ファイル、セーブデータの文字コードは UTF-8（`ghost/master/yaya.txt` の `charset.*`）。`charset.save.old` と `charset.extension` だけ Shift_JIS（理由は `yaya.txt` のコメント）
@@ -24,7 +24,7 @@
 
 ## ライセンス
 
-- 辞書、シェル、バルーンとも、`readme.txt` に「様々な開発担当が関わっているため、現時点で無断の転載・二次利用等は不可」とある。二次利用は、`craftmanurl` のとおり作者に問い合わせること
+- 辞書、シェル、バルーンとも、`readme.txt` に「様々な開発担当が関わっているため、現時点で無断の転載・二次利用等は不可」とある。二次利用は、作者（`craftmanurl` のリポジトリ）に問い合わせること
 - 「艦隊これくしょん」の非公式な二次創作ゴースト。原作は (C)2013 DMM.com/KADOKAWA GAMES（`readme.txt`）
 - シェル（`shell/master`）: `descript.txt` の作者は uka-base（伺鎮守府）。個々の画像の作者と、改変・再配布できるかは未確認（艦娘の表の「作者」の列に、艦ごとの作者名がある）。作者に確かめるまで、画像を改変しない
 - バルーン slapstick_dock: 「鎮守府の不可思議な日常」専用（`slapstick_dock/readme.txt`）。ほかのゴーストに使うと、改行位置などが狂うことがある

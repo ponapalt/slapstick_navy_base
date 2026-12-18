@@ -4,7 +4,7 @@ name,鎮守府の不可思議な日常
 type,ghost
 craftman,Team "Debuggable Fleet"
 craftmanw,蟲永多造船所
-craftmanurl,http://navy.shillest.net/
+craftmanurl,https://github.com/ponapalt/slapstick_navy_base
 
 sakura.name,秘書艦
 kero.name,愉快な艦娘たち
