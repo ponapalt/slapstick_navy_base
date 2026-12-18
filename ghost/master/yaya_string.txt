@@ -4,7 +4,7 @@
 //******************************************************************************
 
 //------------------------------------------------------------------------------
-//ƒ†[ƒU[–¼
+//ãƒ¦ãƒ¼ã‚¶ãƒ¼å
 //------------------------------------------------------------------------------
 On_username
 {
@@ -12,8 +12,8 @@ On_username
 }
 
 //------------------------------------------------------------------------------
-//ƒlƒbƒgƒ[ƒNXV‚ÌŠî€ˆÊ’u‚Æ‚È‚éURL
-//•K‚¸‚±‚±‚Í•Ï‚¦‚Ä‚ËIXV‚µ‚È‚¢‚È‚ç‚Ü‚é‚²‚ÆíœB
+//ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯æ›´æ–°ã®åŸºæº–ä½ç½®ã¨ãªã‚‹URL
+//å¿…ãšã“ã“ã¯å¤‰ãˆã¦ã­ï¼æ›´æ–°ã—ãªã„ãªã‚‰ã¾ã‚‹ã”ã¨å‰Šé™¤ã€‚
 //------------------------------------------------------------------------------
 On_homeurl
 {
@@ -21,104 +21,104 @@ On_homeurl
 }
 
 //------------------------------------------------------------------------------
-//ƒ|[ƒ^ƒ‹ƒTƒCƒg‚Ìƒ{ƒ^ƒ“ƒLƒƒƒvƒVƒ‡ƒ“
+//ãƒãƒ¼ã‚¿ãƒ«ã‚µã‚¤ãƒˆã®ãƒœã‚¿ãƒ³ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³
 //------------------------------------------------------------------------------
 On_portalrootbutton.caption
 {
-	"Œö®"
+	"å…¬å¼"
 }
 
 //------------------------------------------------------------------------------
-//ƒ|[ƒ^ƒ‹ƒTƒCƒg‚ÌƒŠƒXƒg
+//ãƒãƒ¼ã‚¿ãƒ«ã‚µã‚¤ãƒˆã®ãƒªã‚¹ãƒˆ
 //------------------------------------------------------------------------------
-ƒ|[ƒ^ƒ‹ƒTƒCƒg
+ãƒãƒ¼ã‚¿ãƒ«ã‚µã‚¤ãƒˆ
 {
 	<<"
-	ƒQ[ƒ€uŠÍ‘à‚±‚ê‚­‚µ‚å‚ñv       | http://www.dmm.com/netgame/feature/kancolle.html
-	ªŒö®twitter                    | https://twitter.com/KanColle_STAFF
-	ƒAƒjƒuŠÍ‘à‚±‚ê‚­‚µ‚å‚ñv       | http://kancolle-anime.jp/
-	ªŒö®twitter                    | https://twitter.com/anime_KanColle
+	ã‚²ãƒ¼ãƒ ã€Œè‰¦éšŠã“ã‚Œãã—ã‚‡ã‚“ã€       | http://www.dmm.com/netgame/feature/kancolle.html
+	â†‘å…¬å¼twitter                    | https://twitter.com/KanColle_STAFF
+	ã‚¢ãƒ‹ãƒ¡ã€Œè‰¦éšŠã“ã‚Œãã—ã‚‡ã‚“ã€       | http://kancolle-anime.jp/
+	â†‘å…¬å¼twitter                    | https://twitter.com/anime_KanColle
 	">>
 }
 
 //------------------------------------------------------------------------------
-//–{‘Ì‘¤‚¨‚·‚·‚ßƒTƒCƒg‚Ìƒ{ƒ^ƒ“ƒLƒƒƒvƒVƒ‡ƒ“
+//æœ¬ä½“å´ãŠã™ã™ã‚ã‚µã‚¤ãƒˆã®ãƒœã‚¿ãƒ³ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³
 //------------------------------------------------------------------------------
 On_recommendrootbutton.caption
 {
-	"ŠJ”­ƒ`[ƒ€"
+	"é–‹ç™ºãƒãƒ¼ãƒ "
 }
 
 //------------------------------------------------------------------------------
-//–{‘Ì‘¤‚¨‚·‚·‚ßƒTƒCƒg‚ÌƒŠƒXƒg
+//æœ¬ä½“å´ãŠã™ã™ã‚ã‚µã‚¤ãƒˆã®ãƒªã‚¹ãƒˆ
 //------------------------------------------------------------------------------
-‚¨‚·‚·‚ß0
+ãŠã™ã™ã‚0
 {
 	<<"
-	---ŠJ”­ƒ`[ƒ€---
-	‚Æ‚ª‚È           | https://twitter.com/z_aoino
-	‚Û‚È@‚Î‚®‚Æ‚ç    | http://ssp.shillest.net/
-	…–³Œ—•         | http://ryouran.mallotus-villosus.net/
-	---ƒVƒFƒ‹---
+	---é–‹ç™ºãƒãƒ¼ãƒ ---
+	ã¨ãŒãª           | https://twitter.com/z_aoino
+	ã½ãª@ã°ãã¨ã‚‰    | http://ssp.shillest.net/
+	æ°´ç„¡æœˆè—         | http://ryouran.mallotus-villosus.net/
+	---ã‚·ã‚§ãƒ«---
 	FA-X             | http://emily.nanika.jp/
 	mkbt             | http://wei.xxxxxxxx.jp/
-	‚ ‚é‚à           | http://deepaquarium.web.fc2.com/
-	‹a‚ÌZ‚Ş–Ø       | http://seizonkakuninbasyo.web.fc2.com/
-	Œ¢€˜N           | http://typehoon.kusakage.com/
-	‚à‚¸i‘”‹ûj     | http://ukgk6.web.fc2.com/
-	“¡“°—‹           | http://hizyoushiki.web.fc2.com/
-	–Xq‰®           | http://mad-hatter.silk.to/
-	—³q             | http://rking.x0.com/
-	---Œš‘¢’†---
-	ƒXƒLƒˆ           | https://twitter.com/sukiyo01
-	‘å’Î(TH)         | https://twitter.com/th4643
-	“Ş—Çâ–^         | http://narazaka.net/
-	—tÀ             | http://saihate.net/
+	ã‚ã‚‹ã‚‚           | http://deepaquarium.web.fc2.com/
+	èŸ»ã®ä½ã‚€æœ¨       | http://seizonkakuninbasyo.web.fc2.com/
+	çŠ¬æ­»æœ—           | http://typehoon.kusakage.com/
+	ã‚‚ãšï¼ˆè—»å±‘ï¼‰     | http://ukgk6.web.fc2.com/
+	è—¤å ‚é›·           | http://hizyoushiki.web.fc2.com/
+	å¸½å­å±‹           | http://mad-hatter.silk.to/
+	ç«œå­             | http://rking.x0.com/
+	---å»ºé€ ä¸­---
+	ã‚¹ã‚­ãƒ¨           | https://twitter.com/sukiyo01
+	å¤§æ§»(TH)         | https://twitter.com/th4643
+	å¥ˆè‰¯å‚æŸ         | http://narazaka.net/
+	è‘‰æ²¼             | http://saihate.net/
 	">>
 }
 
 //------------------------------------------------------------------------------
-//kero‘¤‚¨‚·‚·‚ßƒTƒCƒg‚Ìƒ{ƒ^ƒ“ƒLƒƒƒvƒVƒ‡ƒ“
+//keroå´ãŠã™ã™ã‚ã‚µã‚¤ãƒˆã®ãƒœã‚¿ãƒ³ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³
 //------------------------------------------------------------------------------
 On_kero.recommendbuttoncaption
 {
-	"ŠÍ–ºƒƒ‚"
+	"è‰¦å¨˜ãƒ¡ãƒ¢"
 }
 
 //------------------------------------------------------------------------------
-//kero‘¤‚¨‚·‚·‚ßƒTƒCƒg‚ÌƒŠƒXƒg
+//keroå´ãŠã™ã™ã‚ã‚µã‚¤ãƒˆã®ãƒªã‚¹ãƒˆ
 //------------------------------------------------------------------------------
-‚¨‚·‚·‚ß1
+ãŠã™ã™ã‚1
 {
 	<<"
-	U—ªwiki            | http://wikiwiki.jp/kancolle/
-	pixiv/ŠÍ‚±‚ê        | http://www.pixiv.net/search.php?s_mode=s_tag_full&word=%E8%89%A6%E3%81%93%E3%82%8C
-	ƒjƒRƒjƒRÃ‰æ/ŠÍ‚±‚ê | http://seiga.nicovideo.jp/tag/%E8%89%A6%E3%81%93%E3%82%8C
+	æ”»ç•¥wiki            | http://wikiwiki.jp/kancolle/
+	pixiv/è‰¦ã“ã‚Œ        | http://www.pixiv.net/search.php?s_mode=s_tag_full&word=%E8%89%A6%E3%81%93%E3%82%8C
+	ãƒ‹ã‚³ãƒ‹ã‚³é™ç”»/è‰¦ã“ã‚Œ | http://seiga.nicovideo.jp/tag/%E8%89%A6%E3%81%93%E3%82%8C
 	">>
 }
 
 //------------------------------------------------------------------------------
-//ƒlƒbƒgƒ[ƒNXVƒ{ƒ^ƒ“‚ÌƒLƒƒƒvƒVƒ‡ƒ“
+//ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯æ›´æ–°ãƒœã‚¿ãƒ³ã®ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³
 //------------------------------------------------------------------------------
 On_updatebutton.caption
 {
-	"i—ß•”‚Æ’ÊM(XV)"
+	"å¸ä»¤éƒ¨ã¨é€šä¿¡(æ›´æ–°)"
 }
 
 //------------------------------------------------------------------------------
-//readmeƒ{ƒ^ƒ“‚ÌƒLƒƒƒvƒVƒ‡ƒ“
+//readmeãƒœã‚¿ãƒ³ã®ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³
 //------------------------------------------------------------------------------
 On_readmebutton.caption
 {
-	"‚±‚ÌƒS[ƒXƒg‚É‚Â‚¢‚Ä"
+	"ã“ã®ã‚´ãƒ¼ã‚¹ãƒˆã«ã¤ã„ã¦"
 }
 
 //------------------------------------------------------------------------------
-//Á–Åw¦ƒ{ƒ^ƒ“‚ÌƒLƒƒƒvƒVƒ‡ƒ“
+//æ¶ˆæ»…æŒ‡ç¤ºãƒœã‚¿ãƒ³ã®ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³
 //------------------------------------------------------------------------------
 On_vanishbutton.caption
 {
-	"Œ@’¾"
+	"è½Ÿã€€æ²ˆ"
 }
 
 On_vanishbutton.visible
@@ -133,58 +133,58 @@ On_balloonrootbutton.visible
 
 
 On_menu.background.bitmap.filename {
-	_type = fs_nametable_type[CharToFSID(ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID)]
+	_type = fs_nametable_type[CharToFSID(ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID)]
 	
-	if _type == 'íŠÍ' || _type == '–³“GíŠÍ' {
+	if _type == 'æˆ¦è‰¦' || _type == 'ç„¡æ•µæˆ¦è‰¦' {
 		'menu/background_bb.png'
 	}
-	elseif _type == 'Œy‹ó•ê' {
+	elseif _type == 'è»½ç©ºæ¯' {
 		'menu/background_lac.png'
 	}
-	elseif _type == '³‹K‹ó•ê' {
+	elseif _type == 'æ­£è¦ç©ºæ¯' {
 		'menu/background_cv.png'
 	}
-	elseif _type == '‹ì’€ŠÍ' {
+	elseif _type == 'é§†é€è‰¦' {
 		'menu/background_dd.png'
 	}
-	elseif _type == 'ö…ŠÍ' {
+	elseif _type == 'æ½œæ°´è‰¦' {
 		'menu/background_ss.png'
 	}
-	elseif _type == 'Œy„—mŠÍ' {
+	elseif _type == 'è»½å·¡æ´‹è‰¦' {
 		'menu/background_cl.png'
 	}
-	elseif _type == 'd„—mŠÍ' {
+	elseif _type == 'é‡å·¡æ´‹è‰¦' {
 		'menu/background_ca.png'
 	}
-	elseif _type == 'ƒwƒŠƒRƒvƒ^[“‹ÚŒì‰qŠÍ' {
+	elseif _type == 'ãƒ˜ãƒªã‚³ãƒ—ã‚¿ãƒ¼æ­è¼‰è­·è¡›è‰¦' {
 		'menu/background_ddh.png'
 	}
-	elseif _type == '…ã‹@•êŠÍ' {
+	elseif _type == 'æ°´ä¸Šæ©Ÿæ¯è‰¦' {
 		'menu/background_cs.png'
 	}
-	elseif _type == 'q‹óíŠÍ' {
+	elseif _type == 'èˆªç©ºæˆ¦è‰¦' {
 		'menu/background_ab.png'
 	}
-	elseif _type == 'q‹ó„—mŠÍ' {
+	elseif _type == 'èˆªç©ºå·¡æ´‹è‰¦' {
 		'menu/background_ac.png'
 	}
-	elseif _type == 'd—‹‘•„—mŠÍ' {
+	elseif _type == 'é‡é›·è£…å·¡æ´‹è‰¦' {
 		'menu/background_ct.png'
 	}
-	elseif _type == 'Šw‰€ŠÍ' {
+	elseif _type == 'å­¦åœ’è‰¦' {
 		'menu/background_sc.png'
 	}
-	elseif _type == '–hŒì„—mŠÍ' {
+	elseif _type == 'é˜²è­·å·¡æ´‹è‰¦' {
 		'menu/background_cp.png'
 	}
-	elseif _type == 'ƒ~ƒTƒCƒ‹Œì‰qŠÍ' {
+	elseif _type == 'ãƒŸã‚µã‚¤ãƒ«è­·è¡›è‰¦' {
 		'menu/background_ddg.png'
 	}
-	elseif _type == '–CŠÍ' {
+	elseif _type == 'ç ²è‰¦' {
 		'menu/background_gb.png'
 	}
 	else {
-		//ƒ_ƒ~[‚Å‚È‚É‚©•Ô‚³‚È‚¢‚Æ‹N“®ƒ`ƒFƒbƒN‚Å–³Œø‚É‚È‚é
+		//ãƒ€ãƒŸãƒ¼ã§ãªã«ã‹è¿”ã•ãªã„ã¨èµ·å‹•æ™‚ãƒã‚§ãƒƒã‚¯ã§ç„¡åŠ¹ã«ãªã‚‹
 		'menu/background_dd.png'
 	}
 }
@@ -200,7 +200,7 @@ On_menu.foreground.alignment {
 }
 
 On_menu.sidebar.bitmap.filename {
-	'menu/sidebar_' + STRFORM('$05d',fs_nametable_surface[CharToFSID(ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID)]) + '.png'
+	'menu/sidebar_' + STRFORM('$05d',fs_nametable_surface[CharToFSID(ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID)]) + '.png'
 }
 
 On_menu.sidebar.alignment {
@@ -209,51 +209,51 @@ On_menu.sidebar.alignment {
 
 On_sakura.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 0
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 0
 	1
 }
 On_kero.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 1
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 1
 	1
 }
 On_char2.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 2
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 2
 	1
 }
 On_char3.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 3
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 3
 	1
 }
 On_char4.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 4
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 4
 	1
 }
 On_char5.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 5
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 5
 	1
 }
 On_char6.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 6
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 6
 	1
 }
 On_char7.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 7
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 7
 	1
 }
 On_char8.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 8
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 8
 	1
 }
 On_char9.popupmenu.visible
 {
-	ƒ|ƒbƒvƒAƒbƒvƒLƒƒƒ‰ID = 9
+	ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚­ãƒ£ãƒ©ID = 9
 	1
 }

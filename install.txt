@@ -1,6 +1,6 @@
-charset,Shift_JIS
+charset,UTF-8
 type,ghost
-name,’Áç•{‚Ì•s‰Âv‹c‚È“úí
+name,é®å®ˆåºœã®ä¸å¯æ€è­°ãªæ—¥å¸¸
 directory,slapstick_navy_base
 
 balloon.directory,slapstick_dock

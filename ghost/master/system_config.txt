@@ -1,21 +1,21 @@
 //------------------------------------------------------------------------------
-//ƒVƒXƒeƒ€«‘
+//ã‚·ã‚¹ãƒ†ãƒ è¾æ›¸
 //------------------------------------------------------------------------------
 //
-// yaya-dic (YAYA-shiori/yaya-dic) ‚Í git ‚Ì submodule ‚Æ‚µ‚Ä system/ ‚É’u‚­B
-// system/ ‚Ì’†‚Í•ÒW‚µ‚È‚¢Bİ’è‚ğ•Ï‚¦‚½‚¢‚Æ‚«‚ÍA‚±‚±‚Å“Ç‚İ‚Ş«‘‚ğ‘I‚ÔB
-// “Ç‚İ‚İ‚Ì‡”Ô‚ÍAconfig.dic ‚Ì #globaldefine ‚ğæ‚É“Ç‚Ş‚½‚ßA‚±‚Ì‡”Ô‚ğ•Û‚Â‚±‚ÆB
-dic, system/yaya_base/config.dic, UTF-8		// YAYA:İ’è«‘B•K‚¸Å‰‚Éw’è‚·‚é‚±‚ÆB
-dic, system/yaya_base/shiori3.dic, UTF-8	// YAYA:ƒVƒXƒeƒ€«‘
-dicif, system/yaya_base/optional.dic, UTF-8	// YAYA:ƒIƒvƒVƒ‡ƒ“‹@”\ŒQ—p«‘
-//dicif, system/yaya_base/compatible.dic, UTF-8	// YAYA:AYA‰ß‹ŒİŠ·—p«‘
-dicif, system/yaya_base/lint.dic, UTF-8	// YAYA:«‘‚ÌÃ“IŒŸ¸ (scripts/lint.ps1 ‚ªg‚¤)
+// yaya-dic (YAYA-shiori/yaya-dic) ã¯ git ã® submodule ã¨ã—ã¦ system/ ã«ç½®ãã€‚
+// system/ ã®ä¸­ã¯ç·¨é›†ã—ãªã„ã€‚è¨­å®šã‚’å¤‰ãˆãŸã„ã¨ãã¯ã€ã“ã“ã§èª­ã¿è¾¼ã‚€è¾æ›¸ã‚’é¸ã¶ã€‚
+// èª­ã¿è¾¼ã¿ã®é †ç•ªã¯ã€config.dic ã® #globaldefine ã‚’å…ˆã«èª­ã‚€ãŸã‚ã€ã“ã®é †ç•ªã‚’ä¿ã¤ã“ã¨ã€‚
+dic, system/yaya_base/config.dic, UTF-8		// YAYA:è¨­å®šè¾æ›¸ã€‚å¿…ãšæœ€åˆã«æŒ‡å®šã™ã‚‹ã“ã¨ã€‚
+dic, system/yaya_base/shiori3.dic, UTF-8	// YAYA:ã‚·ã‚¹ãƒ†ãƒ è¾æ›¸
+dicif, system/yaya_base/optional.dic, UTF-8	// YAYA:ã‚ªãƒ—ã‚·ãƒ§ãƒ³æ©Ÿèƒ½ç¾¤ç”¨è¾æ›¸
+//dicif, system/yaya_base/compatible.dic, UTF-8	// YAYA:AYAéå»äº’æ›ç”¨è¾æ›¸
+dicif, system/yaya_base/lint.dic, UTF-8	// YAYA:è¾æ›¸ã®é™çš„æ¤œæŸ» (scripts/lint.ps1 ãŒä½¿ã†)
 
 //------------------------------------------------------------------------------
-//ÀsƒƒO
-//ÀsƒƒO‚ğayame.log‚É‹L˜^‚µ‚Ü‚·BŠJ”­‚É‚Í‹L˜^‚µ‚Ä‚¨‚¢‚½‚Ù‚¤‚ª—Ç‚¢‚Å‚·B
+//å®Ÿè¡Œãƒ­ã‚°
+//å®Ÿè¡Œãƒ­ã‚°ã‚’ayame.logã«è¨˜éŒ²ã—ã¾ã™ã€‚é–‹ç™ºæ™‚ã«ã¯è¨˜éŒ²ã—ã¦ãŠã„ãŸã»ã†ãŒè‰¯ã„ã§ã™ã€‚
 //------------------------------------------------------------------------------
 // log, ayame.log	
-ignoreiolog, ID: OnSecondChange //OnSecondChange–³‹
-ignoreiolog, ID: OnMouse        //OnMouseŒn–³‹
+ignoreiolog, ID: OnSecondChange //OnSecondChangeç„¡è¦–
+ignoreiolog, ID: OnMouse        //OnMouseç³»ç„¡è¦–
 

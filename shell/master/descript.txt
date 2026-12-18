@@ -1,6 +1,6 @@
-charset,Shift_JIS
+charset,UTF-8
 craftman,uka-base
-craftmanw,Žf’ÁŽç•{
+craftmanw,ä¼ºéŽ®å®ˆåºœ
 id,
 name,master
 type,shell

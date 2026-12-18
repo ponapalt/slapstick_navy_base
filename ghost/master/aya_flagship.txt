@@ -57,9 +57,9 @@ OnSystemLoad.Flagship
 	_v = IARRAY()
 	_tab = CHR(0x09)
 	
-	//ŠÍ’ø”z—ñ\’z‚Æ³‹K•\Œ»\’z
+	//è‰¦è‰‡é…åˆ—æ§‹ç¯‰ã¨æ­£è¦è¡¨ç¾æ§‹ç¯‰
 	for _i = 0 ; _i < _n ; _i++ {
-		_tx = RE_REPLACE(_array[_i],'[ @]','')
+		_tx = RE_REPLACE(_array[_i],'[ ã€€]','')
 		_v = SPLIT(_tx,_tab)
 		
 		while ARRAYSIZE(_v) < 13 {
@@ -121,11 +121,11 @@ OnSystemLoad.Flagship
 	
 	fs_regex_name = ''
 	
-	fs_dummy_prefix = ('‚`','‚a','‚b','‚c','‚d','‚e','‚f','‚g','‚h','‚i')
+	fs_dummy_prefix = ('ï¼¡','ï¼¢','ï¼£','ï¼¤','ï¼¥','ï¼¦','ï¼§','ï¼¨','ï¼©','ï¼ª')
 	
 	if SHIORI3FW.LastSurface[0] < 100 {
-		_sec = ANY(”é‘ŠÍ“K‡ƒŠƒXƒg())
-		_secid = –¼‘O‚©‚çŠÍ–ºID(_sec)
+		_sec = ANY(ç§˜æ›¸è‰¦é©åˆãƒªã‚¹ãƒˆ())
+		_secid = åå‰ã‹ã‚‰è‰¦å¨˜ID(_sec)
 		SHIORI3FW.LastSurface = IARRAY()
 		SHIORI3FW.LastSurface ,= fs_nametable_surface[_secid]
 	}
@@ -190,7 +190,7 @@ OnSystemUnload.Flagship
 	fs_secretary_id
 	'>>
 	
-	_erasevar = RE_REPLACE(_erasevar,'[ @\t]','')
+	_erasevar = RE_REPLACE(_erasevar,'[ ã€€\t]','')
 	ERASEVAR(SPLIT(_erasevar,C_CRLF))
 }
 
@@ -205,7 +205,7 @@ FS_SurfaceToID
 	}
 }
 
-–¼‘O‚©‚çŠÍ–ºID
+åå‰ã‹ã‚‰è‰¦å¨˜ID
 {
 	_found = ASEARCH(_argv[0],fs_nametable_kanji)
 	
@@ -284,7 +284,7 @@ FS_NameListEnabledForRandom
 }
 
 
-”é‘ŠÍ“K‡ƒŠƒXƒg
+ç§˜æ›¸è‰¦é©åˆãƒªã‚¹ãƒˆ
 {
 	_n = ARRAYSIZE(fs_nametable_kanji)
 	_result = IARRAY()
@@ -298,7 +298,7 @@ FS_NameListEnabledForRandom
 	_result
 }
 
-ƒGƒCƒŠƒAƒX³‹K‰»
+ã‚¨ã‚¤ãƒªã‚¢ã‚¹æ­£è¦åŒ–
 {
 	_a0 = _argv[0]
 	
@@ -310,7 +310,7 @@ FS_NameListEnabledForRandom
 	_a0
 }
 
-Œ»ƒT[ƒtƒBƒX–¼‘OƒGƒCƒŠƒAƒX
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰ã‚¨ã‚¤ãƒªã‚¢ã‚¹
 {
 	_s = fs_nametable_alias[CharToFSID(_argv[0])]
 	if _s != '' {
@@ -320,9 +320,9 @@ FS_NameListEnabledForRandom
 		IARRAY()
 	}
 }
-–¼‘OƒGƒCƒŠƒAƒX”é‘ŠÍ
+åå‰ã‚¨ã‚¤ãƒªã‚¢ã‚¹ç§˜æ›¸è‰¦
 {
-	_s = fs_nametable_alias[”é‘ŠÍID()]
+	_s = fs_nametable_alias[ç§˜æ›¸è‰¦ID()]
 	if _s != '' {
 		SPLIT(_s,'/')
 	}
@@ -330,9 +330,9 @@ FS_NameListEnabledForRandom
 		IARRAY()
 	}
 }
-–¼‘OƒGƒCƒŠƒAƒX
+åå‰ã‚¨ã‚¤ãƒªã‚¢ã‚¹
 {
-	_s = fs_nametable_alias[–¼‘O‚©‚çŠÍ–ºID(_argv[0])]
+	_s = fs_nametable_alias[åå‰ã‹ã‚‰è‰¦å¨˜ID(_argv[0])]
 	if _s != '' {
 		SPLIT(_s,'/')
 	}
@@ -449,28 +449,28 @@ FS_DefaultSurfaceFromSide
 	_id
 }
 
-ƒ‚[ƒhˆ—
+ãƒ¢ãƒ¼ãƒ‰å‡¦ç†
 {
 	if _argv[1] < 0 {
 		_argv[1] = 0
 	}
 	
 	_mode = IARRAY()
-	_mode ,= –¼‘OŠ¿š”é‘ŠÍ()
-	_mode ,= –¼‘O“Ç‚İ”é‘ŠÍ()
-	_mode ,= –¼‘OƒGƒCƒŠƒAƒX”é‘ŠÍ()
+	_mode ,= åå‰æ¼¢å­—ç§˜æ›¸è‰¦()
+	_mode ,= åå‰èª­ã¿ç§˜æ›¸è‰¦()
+	_mode ,= åå‰ã‚¨ã‚¤ãƒªã‚¢ã‚¹ç§˜æ›¸è‰¦()
 	
-	_t = Œ»ƒT[ƒtƒBƒX–¼‘OŠ¿š(_argv[1])
+	_t = ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰æ¼¢å­—(_argv[1])
 	if ASEARCH(_t,_mode) < 0 {
 		_mode ,= _t
 	}
 	
-	_t = Œ»ƒT[ƒtƒBƒX–¼‘O“Ç‚İ(_argv[1])
+	_t = ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰èª­ã¿(_argv[1])
 	if ASEARCH(_t,_mode) < 0 {
 		_mode ,= _t
 	}
 	
-	_t = Œ»ƒT[ƒtƒBƒX–¼‘OƒGƒCƒŠƒAƒX(_argv[1])
+	_t = ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰ã‚¨ã‚¤ãƒªã‚¢ã‚¹(_argv[1])
 	if ASEARCH(_t,_mode) < 0 {
 		_mode ,= _t
 	}
@@ -480,220 +480,220 @@ FS_DefaultSurfaceFromSide
 }
 
 
-”é‘ŠÍ
+ç§˜æ›¸è‰¦
 {
-	fs_nametable_kanji[”é‘ŠÍID()]
+	fs_nametable_kanji[ç§˜æ›¸è‰¦ID()]
 }
-”é‘ŠÍID
+ç§˜æ›¸è‰¦ID
 {
 	CharToFSID(0)
 }
 
-”é‘ŠÍ•W€•\î
+ç§˜æ›¸è‰¦æ¨™æº–è¡¨æƒ…
 {
-	fs_nametable_surface[”é‘ŠÍID()]
+	fs_nametable_surface[ç§˜æ›¸è‰¦ID()]
 }
 
-Œ»ƒT[ƒtƒBƒX–¼‘OŠ¿š
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰æ¼¢å­—
 {
 	fs_nametable_kanji[CharToFSID(_argv[0])]
 }
-–¼‘OŠ¿š”é‘ŠÍ
+åå‰æ¼¢å­—ç§˜æ›¸è‰¦
 {
-	fs_nametable_kanji[”é‘ŠÍID()]
+	fs_nametable_kanji[ç§˜æ›¸è‰¦ID()]
 }
-–¼‘OŠ¿š’x‰„•]‰¿
+åå‰æ¼¢å­—é…å»¶è©•ä¾¡
 {
-	fs_nametable_kanji[’x‰„•]‰¿ƒLƒƒƒ‰ID]
+	fs_nametable_kanji[é…å»¶è©•ä¾¡ã‚­ãƒ£ãƒ©ID]
 }
 
-Œ»ƒT[ƒtƒBƒX–¼‘O“Ç‚İ
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰èª­ã¿
 {
 	fs_nametable_yomi[CharToFSID(_argv[0])]
 }
-–¼‘O“Ç‚İ”é‘ŠÍ
+åå‰èª­ã¿ç§˜æ›¸è‰¦
 {
-	fs_nametable_yomi[”é‘ŠÍID()]
+	fs_nametable_yomi[ç§˜æ›¸è‰¦ID()]
 }
 
-Œ»ƒT[ƒtƒBƒXŠÍ‹‰
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹è‰¦ç´š
 {
 	_n = fs_nametable_order[CharToFSID(_argv[0])]
-	_n = RE_REPLACE(_n,'[0-9]+”ÔŠÍ','')
+	_n = RE_REPLACE(_n,'[0-9]+ç•ªè‰¦','')
 	_n
 }
-ŠÍ‹‰”é‘ŠÍ
+è‰¦ç´šç§˜æ›¸è‰¦
 {
-	_n = fs_nametable_order[”é‘ŠÍID()]
-	_n = RE_REPLACE(_n,'[0-9]+”ÔŠÍ','')
+	_n = fs_nametable_order[ç§˜æ›¸è‰¦ID()]
+	_n = RE_REPLACE(_n,'[0-9]+ç•ªè‰¦','')
 	_n
 }
 
-Œ»ƒT[ƒtƒBƒXŠÍí
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹è‰¦ç¨®
 {
 	fs_nametable_type[CharToFSID(_argv[0])]
 }
-ŠÍí”é‘ŠÍ
+è‰¦ç¨®ç§˜æ›¸è‰¦
 {
-	fs_nametable_type[”é‘ŠÍID()]
+	fs_nametable_type[ç§˜æ›¸è‰¦ID()]
 }
 
-Œ»ƒT[ƒtƒBƒXˆêlÌ
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹ä¸€äººç§°
 {
 	fs_nametable_fp[CharToFSID(_argv[0])]
 }
-ˆêlÌ”é‘ŠÍ
+ä¸€äººç§°ç§˜æ›¸è‰¦
 {
-	fs_nametable_fp[”é‘ŠÍID()]
+	fs_nametable_fp[ç§˜æ›¸è‰¦ID()]
 }
 
-Œ»ƒT[ƒtƒBƒXi—ßŠ¯ŒÄÌ
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹å¸ä»¤å®˜å‘¼ç§°
 {
 	fs_nametable_user[CharToFSID(_argv[0])]
 }
-i—ßŠ¯ŒÄÌ”é‘ŠÍ
+å¸ä»¤å®˜å‘¼ç§°ç§˜æ›¸è‰¦
 {
-	fs_nametable_user[”é‘ŠÍID()]
+	fs_nametable_user[ç§˜æ›¸è‰¦ID()]
 }
-i—ßŠ¯ŒÄÌ’x‰„•]‰¿
+å¸ä»¤å®˜å‘¼ç§°é…å»¶è©•ä¾¡
 {
-	fs_nametable_user[’x‰„•]‰¿ƒLƒƒƒ‰ID]
+	fs_nametable_user[é…å»¶è©•ä¾¡ã‚­ãƒ£ãƒ©ID]
 }
 
-Œ»ƒT[ƒtƒBƒXˆ¤Ì
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹æ„›ç§°
 {
 	fs_nametable_nickname[CharToFSID(_argv[0])]
 }
-ˆ¤Ì”é‘ŠÍ
+æ„›ç§°ç§˜æ›¸è‰¦
 {
-	fs_nametable_nickname[”é‘ŠÍID()]
+	fs_nametable_nickname[ç§˜æ›¸è‰¦ID()]
 }
 
-Œ»ƒT[ƒtƒBƒX‚ ‚¾–¼
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹ã‚ã å
 {
 	fs_nametable_nickname_ng[CharToFSID(_argv[0])]
 }
-‚ ‚¾–¼”é‘ŠÍ
+ã‚ã åç§˜æ›¸è‰¦
 {
-	fs_nametable_nickname_ng[”é‘ŠÍID()]
+	fs_nametable_nickname_ng[ç§˜æ›¸è‰¦ID()]
 }
 
-”é‘ŠÍ“K‡
+ç§˜æ›¸è‰¦é©åˆ
 {
-	fs_nametable_secretary[”é‘ŠÍID()]
+	fs_nametable_secretary[ç§˜æ›¸è‰¦ID()]
 }
 
-ŠÍ‚ÌŠÖŒW
+è‰¦ã®é–¢ä¿‚
 {
-	_n1_id = –¼‘O‚©‚çŠÍ–ºID(_argv[0])
-	_n2_id = –¼‘O‚©‚çŠÍ–ºID(_argv[1])
+	_n1_id = åå‰ã‹ã‚‰è‰¦å¨˜ID(_argv[0])
+	_n2_id = åå‰ã‹ã‚‰è‰¦å¨˜ID(_argv[1])
 	
 	_n1 = fs_nametable_order[_n1_id]
-	_n1 = RE_REPLACE(_n1,'[0-9]+”ÔŠÍ','')
-	_n1_n = TOINT(REPLACE(RE_GETSTR()[0],'”ÔŠÍ',''))
+	_n1 = RE_REPLACE(_n1,'[0-9]+ç•ªè‰¦','')
+	_n1_n = TOINT(REPLACE(RE_GETSTR()[0],'ç•ªè‰¦',''))
 	
 	_n2 = fs_nametable_order[_n2_id]
-	_n2 = RE_REPLACE(_n2,'[0-9]+”ÔŠÍ','')
-	_n2_n = TOINT(REPLACE(RE_GETSTR()[0],'”ÔŠÍ',''))
+	_n2 = RE_REPLACE(_n2,'[0-9]+ç•ªè‰¦','')
+	_n2_n = TOINT(REPLACE(RE_GETSTR()[0],'ç•ªè‰¦',''))
 	
 	_a = IARRAY()
 	
 	if _n1 == _n2 {
 		if _n1_n < _n2_n {
-			_a ,= "%(_n1)o‚©‚ç%(_n2)–…"
-			_a ,= 'o‚©‚ç–…'
+			_a ,= "%(_n1)å§‰ã‹ã‚‰%(_n2)å¦¹"
+			_a ,= 'å§‰ã‹ã‚‰å¦¹'
 		}
 		elseif _n1_n > _n2_n {
-			_a ,= "%(_n1)–…‚©‚ç%(_n2)o"
-			_a ,= '–…‚©‚ço'
+			_a ,= "%(_n1)å¦¹ã‹ã‚‰%(_n2)å§‰"
+			_a ,= 'å¦¹ã‹ã‚‰å§‰'
 		}
 	}
-	_a ,= "%(_n1)‚©‚ç%(_n2)"
+	_a ,= "%(_n1)ã‹ã‚‰%(_n2)"
 	
 	_n1_t = fs_nametable_type[_n1_id]
 	_n2_t = fs_nametable_type[_n2_id]
 	
-	_n1_ord = ŠÍí˜—ñ(_n1_t,_n1)
-	_n2_ord = ŠÍí˜—ñ(_n2_t,_n2)
+	_n1_ord = è‰¦ç¨®åºåˆ—(_n1_t,_n1)
+	_n2_ord = è‰¦ç¨®åºåˆ—(_n2_t,_n2)
 	
 	if _n1_ord > _n2_ord {
-		_a ,= 'æ”y‚©‚çŒã”y'
+		_a ,= 'å…ˆè¼©ã‹ã‚‰å¾Œè¼©'
 	}
 	elseif _n1_ord < _n2_ord {
-		_a ,= 'Œã”y‚©‚çæ”y'
+		_a ,= 'å¾Œè¼©ã‹ã‚‰å…ˆè¼©'
 	}
 	else {
 		if _n1_t == _n2_t {
-			_a ,= '“¯—»'
+			_a ,= 'åŒåƒš'
 		}
 		else {
-			_a ,= '“¯Ši'
+			_a ,= 'åŒæ ¼'
 		}
 	}
 	
 	_a
 }
 
-ŠÍí˜—ñ
+è‰¦ç¨®åºåˆ—
 {
 	_n = _argv[0]
 	
 	if STRLEN(_argv[1]) {
-		if 'i—ß' _in_ _argv[1] {
+		if 'å¸ä»¤' _in_ _argv[1] {
 			10
 			return
 		}
 	}
 	
-	if '–CŠÍ' _in_ _n {
+	if 'ç ²è‰¦' _in_ _n {
 		0
 		return
 	}
-	if '‹ì’€' _in_ _n {
+	if 'é§†é€' _in_ _n {
 		1
 		return
 	}
-	if 'Œì‰q' _in_ _n {
+	if 'è­·è¡›' _in_ _n {
 		1
 		return
 	}
-	if 'ö…' _in_ _n {
+	if 'æ½œæ°´' _in_ _n {
 		1
 		return
 	}
-	if 'Œy„' _in_ _n {
+	if 'è»½å·¡' _in_ _n {
 		2
 		return
 	}
-	if 'd—‹‘•' _in_ _n {
+	if 'é‡é›·è£…' _in_ _n {
 		2
 		return
 	}
-	if '—g—¤' _in_ _n {
+	if 'æšé™¸' _in_ _n {
 		2
 		return
 	}
-	if 'd„' _in_ _n {
+	if 'é‡å·¡' _in_ _n {
 		3
 		return
 	}
-	if 'q‹ó„—m' _in_ _n {
+	if 'èˆªç©ºå·¡æ´‹' _in_ _n {
 		3
 		return
 	}
-	if 'Œy‹ó•ê' _in_ _n {
+	if 'è»½ç©ºæ¯' _in_ _n {
 		3
 		return
 	}
-	if '…ã‹@' _in_ _n {
+	if 'æ°´ä¸Šæ©Ÿ' _in_ _n {
 		3
 		return
 	}
-	if '‹ó•ê' _in_ _n {
+	if 'ç©ºæ¯' _in_ _n {
 		4
 		return
 	}
-	if 'íŠÍ' _in_ _n {
+	if 'æˆ¦è‰¦' _in_ _n {
 		4
 		return
 	}
@@ -701,7 +701,7 @@ FS_DefaultSurfaceFromSide
 	10
 }
 
-Œ»ƒT[ƒtƒBƒXƒJƒeƒSƒŠ
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹ã‚«ãƒ†ã‚´ãƒª
 {
 	_s = fs_nametable_category[CharToFSID(_argv[0])]
 	if STRLEN(_s) {
@@ -711,9 +711,9 @@ FS_DefaultSurfaceFromSide
 		IARRAY()
 	}
 }
-ƒJƒeƒSƒŠ”é‘ŠÍ
+ã‚«ãƒ†ã‚´ãƒªç§˜æ›¸è‰¦
 {
-	_s = fs_nametable_category[”é‘ŠÍID()]
+	_s = fs_nametable_category[ç§˜æ›¸è‰¦ID()]
 	if STRLEN(_s) {
 		SPLIT(_s,'/')
 	}
@@ -722,59 +722,59 @@ FS_DefaultSurfaceFromSide
 	}
 }
 
-ƒXƒR[ƒv•ÏŠ·
+ã‚¹ã‚³ãƒ¼ãƒ—å¤‰æ›
 {
 	_a = IARRAY()
 	
-	_a ,= Œ»ƒT[ƒtƒBƒX–¼‘OŠ¿š(_argv[0])
-	_a ,= Œ»ƒT[ƒtƒBƒX–¼‘O“Ç‚İ(_argv[0])
-	_a ,= Œ»ƒT[ƒtƒBƒX–¼‘OƒGƒCƒŠƒAƒX(_argv[0])
-	_a ,= Œ»ƒT[ƒtƒBƒXŠÍí(_argv[0])
-	_a ,= Œ»ƒT[ƒtƒBƒXƒJƒeƒSƒŠ(_argv[0])
+	_a ,= ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰æ¼¢å­—(_argv[0])
+	_a ,= ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰èª­ã¿(_argv[0])
+	_a ,= ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹åå‰ã‚¨ã‚¤ãƒªã‚¢ã‚¹(_argv[0])
+	_a ,= ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹è‰¦ç¨®(_argv[0])
+	_a ,= ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹ã‚«ãƒ†ã‚´ãƒª(_argv[0])
 	
 	_a
 }
 
-Œê”ö”é‘ŠÍ’Êí
+èªå°¾ç§˜æ›¸è‰¦é€šå¸¸
 {
-	SPLIT(fs_nametable_suffix[”é‘ŠÍID()],'/')[0]
+	SPLIT(fs_nametable_suffix[ç§˜æ›¸è‰¦ID()],'/')[0]
 }
-Œê”ö”é‘ŠÍ’ñ“Â
+èªå°¾ç§˜æ›¸è‰¦æç£
 {
-	SPLIT(fs_nametable_suffix[”é‘ŠÍID()],'/')[1]
+	SPLIT(fs_nametable_suffix[ç§˜æ›¸è‰¦ID()],'/')[1]
 }
 
-Œ»ƒT[ƒtƒBƒXŒê”ö’Êí
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹èªå°¾é€šå¸¸
 {
 	SPLIT(fs_nametable_suffix[CharToFSID(_argv[0])],'/')[0]
 }
-Œ»ƒT[ƒtƒBƒXŒê”ö’ñ“Â
+ç¾ã‚µãƒ¼ãƒ•ã‚£ã‚¹èªå°¾æç£
 {
 	SPLIT(fs_nametable_suffix[CharToFSID(_argv[0])],'/')[1]
 }
 
 
-Œê”ö’x‰„•]‰¿’Êí
+èªå°¾é…å»¶è©•ä¾¡é€šå¸¸
 {
-	SPLIT(fs_nametable_suffix[’x‰„•]‰¿ƒLƒƒƒ‰ID],'/')[0]
+	SPLIT(fs_nametable_suffix[é…å»¶è©•ä¾¡ã‚­ãƒ£ãƒ©ID],'/')[0]
 }
-Œê”ö’x‰„•]‰¿’ñ“Â
+èªå°¾é…å»¶è©•ä¾¡æç£
 {
-	SPLIT(fs_nametable_suffix[’x‰„•]‰¿ƒLƒƒƒ‰ID],'/')[1]
+	SPLIT(fs_nametable_suffix[é…å»¶è©•ä¾¡ã‚­ãƒ£ãƒ©ID],'/')[1]
 }
 
-–¼‘O‚©‚çŒê”ö’Êí
+åå‰ã‹ã‚‰èªå°¾é€šå¸¸
 {
-	_id = –¼‘O‚©‚çŠÍ–ºID(_argv[0])
+	_id = åå‰ã‹ã‚‰è‰¦å¨˜ID(_argv[0])
 	SPLIT(fs_nametable_suffix[_id],'/')[0]
 }
-–¼‘O‚©‚çŒê”ö’ñ“Â
+åå‰ã‹ã‚‰èªå°¾æç£
 {
-	_id = –¼‘O‚©‚çŠÍ–ºID(_argv[1])
+	_id = åå‰ã‹ã‚‰è‰¦å¨˜ID(_argv[1])
 	SPLIT(fs_nametable_suffix[_id],'/')[1]
 }
 
-OnAYLXX_Debug_Œê”öƒŠƒXƒgo—Í
+OnAYLXX_Debug_èªå°¾ãƒªã‚¹ãƒˆå‡ºåŠ›
 {
 	_n = ARRAYSIZE(fs_nametable_suffix)
 	_result = IARRAY()
@@ -795,7 +795,7 @@ OnAYLXX_Debug_Œê”öƒŠƒXƒgo—Í
 			}
 		}
 	}
-	'”é‘ŠÍ‚OF' + JOIN(_result,'\n')
+	'ç§˜æ›¸è‰¦ï¼ï¼š' + JOIN(_result,'\n')
 	void FS_DumpSuffixList(_result)
 }
 
@@ -804,18 +804,18 @@ FS_DumpSuffixList : void
 	_t = CHR(0x09)
 	_r = C_CRLF
 	
-	_txt = "%(_t)case Œê”ö”é‘ŠÍ’Êí|’ñ“Â() {%(_r)"
+	_txt = "%(_t)case èªå°¾ç§˜æ›¸è‰¦é€šå¸¸|æç£() {%(_r)"
 	_n = ARRAYSIZE(_argv)
 	for _i = 0 ; _i < _n ; _i++ {
 		_txt += "%(_t)%(_t)when '%(_argv[_i])' {%(_r)"
 		_txt += "%(_t)%(_t)%(_t)<<" + '"' + "%(_r)"
-		_txt += "%(_t)%(_t)%(_t)”é‘ŠÍ™F%(_r)"
+		_txt += "%(_t)%(_t)%(_t)ç§˜æ›¸è‰¦â˜†ï¼š%(_r)"
 		_txt += "%(_t)%(_t)%(_t)" + '"' + ">>%(_r)"
 		_txt += "%(_t)%(_t)}%(_r)"
 	}
 	_txt += "%(_t)}%(_r)"
 	
-	_txt = "%(_t)case Œê”ö’x‰„•]‰¿’Êí|’ñ“Â() {%(_r)"
+	_txt = "%(_t)case èªå°¾é…å»¶è©•ä¾¡é€šå¸¸|æç£() {%(_r)"
 	_n = ARRAYSIZE(_argv)
 	for _i = 0 ; _i < _n ; _i++ {
 		_txt += "%(_t)%(_t)when '%(_argv[_i])' {%(_r)"
@@ -827,8 +827,8 @@ FS_DumpSuffixList : void
 
 FS_ProcessUserName
 {
-	if (username == '') || (username == –¼‘O“ü—Í‰Šú()) {
-		i—ßŠ¯ŒÄÌ’x‰„•]‰¿()
+	if (username == '') || (username == åå‰å…¥åŠ›åˆæœŸ()) {
+		å¸ä»¤å®˜å‘¼ç§°é…å»¶è©•ä¾¡()
 	}
 	else {
 		username
@@ -841,13 +841,13 @@ FS_TextFilter
 	_id_talker = TOINT(_argv[1])
 	_is_secretary = _argv[2]
 	
-	if '[ŠC' _in_ fs_nametable_order[fs_talker_id[_id_talker]] {
-		_txt_orig = TRANSLATE(_txt_orig,'‚Ÿ-‚ñƒ@-ƒ“','ƒ@-ƒ“‚Ÿ-‚ñ')
+	if 'æ·±æµ·' _in_ fs_nametable_order[fs_talker_id[_id_talker]] {
+		_txt_orig = TRANSLATE(_txt_orig,'ã-ã‚“ã‚¡-ãƒ³','ã‚¡-ãƒ³ã-ã‚“')
 	}
 	
-	’x‰„•]‰¿ƒLƒƒƒ‰ID = fs_talker_id[_id_talker]
+	é…å»¶è©•ä¾¡ã‚­ãƒ£ãƒ©ID = fs_talker_id[_id_talker]
 	
-	while RE_SEARCH(_txt_orig,'“i(.+?)j') {
+	while RE_SEARCH(_txt_orig,'ï¼…ï¼ˆ(.+?)ï¼‰') {
 		_p = RE_GETPOS[0]
 		_l = RE_GETLEN[0]
 		_s = RE_GETSTR[1]
@@ -862,33 +862,33 @@ FS_TextFilter
 		}
 	}
 	
-	_txt_orig = RE_REPLACE(_txt_orig,'[i(](ƒ†[ƒU.*|‚ä[‚´.*)[)j]',FS_ProcessUserName())
+	_txt_orig = RE_REPLACE(_txt_orig,'[ï¼ˆ(](ãƒ¦ãƒ¼ã‚¶.*|ã‚†ãƒ¼ã–.*)[)ï¼‰]',FS_ProcessUserName())
 	
-	ERASEVAR('’x‰„•]‰¿ƒLƒƒƒ‰ID')
+	ERASEVAR('é…å»¶è©•ä¾¡ã‚­ãƒ£ãƒ©ID')
 	
-	_txt_orig = RE_REPLACE(_txt_orig,'ƒ‚Í[‚ ‚Ÿ[]‚Æ„','\f[color,#cc0000]\_u[0x2764]\f[color,default]')
-	
-	if _id_talker == 0 {
-		_txt_orig = RE_REPLACE(_txt_orig,'ƒ[’†‘å]”j„','\_b[image/mark_taiha_small.png,0,0,--option=background,--option=fixed]')
-	}
-	else {
-		_txt_orig = RE_REPLACE(_txt_orig,'ƒ[’†‘å]”j„','\_b[image/mark_taiha_small_2.png,0,0,--option=background,--option=fixed]')
-	}
+	_txt_orig = RE_REPLACE(_txt_orig,'ï¼œã¯[ã‚ããƒ¼]ã¨ï¼','\f[color,#cc0000]\_u[0x2764]\f[color,default]')
 	
 	if _id_talker == 0 {
-		_txt_orig = RE_REPLACE(_txt_orig,'ƒC•œ„','\_b[image/mark_fix_small.png,0,0,--option=background,--option=fixed]')
+		_txt_orig = RE_REPLACE(_txt_orig,'ï¼œ[ä¸­å¤§]ç ´ï¼','\_b[image/mark_taiha_small.png,0,0,--option=background,--option=fixed]')
 	}
 	else {
-		_txt_orig = RE_REPLACE(_txt_orig,'ƒC•œ„','\_b[image/mark_fix_small_2.png,0,0,--option=background,--option=fixed]')
+		_txt_orig = RE_REPLACE(_txt_orig,'ï¼œ[ä¸­å¤§]ç ´ï¼','\_b[image/mark_taiha_small_2.png,0,0,--option=background,--option=fixed]')
+	}
+	
+	if _id_talker == 0 {
+		_txt_orig = RE_REPLACE(_txt_orig,'ï¼œä¿®å¾©ï¼','\_b[image/mark_fix_small.png,0,0,--option=background,--option=fixed]')
+	}
+	else {
+		_txt_orig = RE_REPLACE(_txt_orig,'ï¼œä¿®å¾©ï¼','\_b[image/mark_fix_small_2.png,0,0,--option=background,--option=fixed]')
 	}
 
 	if fs_flag_noeffect {
-		_txt_orig = REPLACE(_txt_orig,'ƒƒVƒFƒCƒN„','')
-		_txt_orig = REPLACE(_txt_orig,'ƒ’â“d„','')
+		_txt_orig = REPLACE(_txt_orig,'ï¼œã‚·ã‚§ã‚¤ã‚¯ï¼','')
+		_txt_orig = REPLACE(_txt_orig,'ï¼œåœé›»ï¼','')
 	}
 	else {
-		_txt_orig = REPLACE(_txt_orig,'ƒƒVƒFƒCƒN„','\![embed,OnFSEffect,shake]')
-		_txt_orig = REPLACE(_txt_orig,'ƒ’â“d„','\![embed,OnFSEffect,black]')
+		_txt_orig = REPLACE(_txt_orig,'ï¼œã‚·ã‚§ã‚¤ã‚¯ï¼','\![embed,OnFSEffect,shake]')
+		_txt_orig = REPLACE(_txt_orig,'ï¼œåœé›»ï¼','\![embed,OnFSEffect,black]')
 	}
 	
 	_txt_orig
@@ -941,7 +941,7 @@ FS_CheckExistSurface
 	}
 }
 
-ŠÍ–ºƒXƒR[ƒvŒÅ’è–³Œø
+è‰¦å¨˜ã‚¹ã‚³ãƒ¼ãƒ—å›ºå®šç„¡åŠ¹
 {
 	fs_disable_mouse_side = 1
 }
@@ -951,15 +951,15 @@ ConvertABC2Index
 	CHRCODE(ZEN2HAN(_argv[0])) - CHRCODE("A")
 }
 
-‚ ‚â‚è‚è‚·EXPreTranslate
+ã‚ã‚„ã‚Šã‚Šã™EXPreTranslate
 {
 	_result = IARRAY
 	FS_InitScopeTranslator()
 	
-	//‰Šú‰»
+	//åˆæœŸåŒ–
 	if ISVAR('fs_talker_array') == 0 {
-		//ƒ_ƒ~[ƒf[ƒ^‚Å‰Šú‰» 1”Ô‚ğÁ‚·‚½‚ß
-		fs_talker_array = ('–¢À‘•','–¢À‘•')
+		//ãƒ€ãƒŸãƒ¼ãƒ‡ãƒ¼ã‚¿ã§åˆæœŸåŒ– 1ç•ªã‚’æ¶ˆã™ãŸã‚
+		fs_talker_array = ('æœªå®Ÿè£…','æœªå®Ÿè£…')
 		fs_talker_surface = (1,1)
 		fs_talker_id = (1,1)
 		fs_talker_multi = (0,0)
@@ -976,16 +976,16 @@ ConvertABC2Index
 		
 		_regex_array ,= FS_NameListAll()
 		_regex_array ,= FS_AliasListAll()
-		_regex_array ,= '”é‘'
-		_regex_array ,= '”é‘ŠÍ'
-		_regex_array ,= '”é‘ŠÍ–¢’²®'
-		_regex_array ,= '’ñ“Â–¢’²®'
-		_regex_array ,= 'ƒ‰ƒ“ƒ_ƒ€A'
-		_regex_array ,= 'ƒ‰ƒ“ƒ_ƒ€‚`'
-		_regex_array ,= 'ƒ‰ƒ“ƒ_ƒ€B'
-		_regex_array ,= 'ƒ‰ƒ“ƒ_ƒ€‚a'
-		_regex_array ,= 'ƒ‰ƒ“ƒ_ƒ€C'
-		_regex_array ,= 'ƒ‰ƒ“ƒ_ƒ€‚b'
+		_regex_array ,= 'ç§˜æ›¸'
+		_regex_array ,= 'ç§˜æ›¸è‰¦'
+		_regex_array ,= 'ç§˜æ›¸è‰¦æœªèª¿æ•´'
+		_regex_array ,= 'æç£æœªèª¿æ•´'
+		_regex_array ,= 'ãƒ©ãƒ³ãƒ€ãƒ A'
+		_regex_array ,= 'ãƒ©ãƒ³ãƒ€ãƒ ï¼¡'
+		_regex_array ,= 'ãƒ©ãƒ³ãƒ€ãƒ B'
+		_regex_array ,= 'ãƒ©ãƒ³ãƒ€ãƒ ï¼¢'
+		_regex_array ,= 'ãƒ©ãƒ³ãƒ€ãƒ C'
+		_regex_array ,= 'ãƒ©ãƒ³ãƒ€ãƒ ï¼£'
 		
 		_regex_array = ASORT('length,descending',_regex_array)
 				
@@ -993,7 +993,7 @@ ConvertABC2Index
 	}
 	_fs_talker_array_old = fs_talker_array
 	
-	//ƒ}ƒEƒX”½‰‚ÍsideŒÅ’è
+	//ãƒã‚¦ã‚¹åå¿œã¯sideå›ºå®š
 	_side = -1
 	if 'Mouse' _in_ SHIORI3FW.Eventid  {
 		_side = TOINT(reference[3])
@@ -1003,7 +1003,7 @@ ConvertABC2Index
 		fs_disable_mouse_side = 0
 	}
 	
-	//•s—v‚È‚à‚Ì‚ğÁ‹
+	//ä¸è¦ãªã‚‚ã®ã‚’æ¶ˆå»
 	_n = ARRAYSIZE(fs_talker_array)
 	for _i = 0 ; _i < _n ; _i++ {
 		if _i != _side {
@@ -1029,7 +1029,7 @@ ConvertABC2Index
 	
 	for _i = 0 ; _i < _argc ; _i++ {
 		_txt = _argv[_i]
-		if RE_SEARCH(_txt,'^(.*?)([Fƒ].*?|[¢u].*?[v£]?)$') {
+		if RE_SEARCH(_txt,'^(.*?)([ï¼šï¼œ].*?|[ï½¢ã€Œ].*?[ã€ï½£]?)$') {
 			_cmd_orig = RE_GETSTR[1]
 			_txt_orig = RE_GETSTR[2]
 			
@@ -1041,10 +1041,10 @@ ConvertABC2Index
 			
 			_ca_n = ARRAYSIZE(_cmd_str)
 			for _ca = 0 ; _ca < _ca_n ; _ca++ {
-				_tlk_orig = ƒGƒCƒŠƒAƒX³‹K‰»(_cmd_str[_ca])
+				_tlk_orig = ã‚¨ã‚¤ãƒªã‚¢ã‚¹æ­£è¦åŒ–(_cmd_str[_ca])
 			
-				if '”é‘' _in_ _tlk_orig {
-					_tlk_orig = '”é‘'
+				if 'ç§˜æ›¸' _in_ _tlk_orig {
+					_tlk_orig = 'ç§˜æ›¸'
 				}
 				if ASEARCH(_characters,_tlk_orig) < 0 {
 					_characters ,= _tlk_orig
@@ -1057,21 +1057,21 @@ ConvertABC2Index
 		}
 	}
 	
-	_sec = ”é‘ŠÍ()
-	_secid = ”é‘ŠÍID()
+	_sec = ç§˜æ›¸è‰¦()
+	_secid = ç§˜æ›¸è‰¦ID()
 	
-	//”é‘ŠÍ(‘Oƒg[ƒN0”Ô)‚ª‚¢‚½‚ç0”Ô‚É—Dæ”z’u
-	if (ASEARCH('”é‘',_characters) >= 0) /*|| (ASEARCH(_sec,_characters) >= 0)*/ {
+	//ç§˜æ›¸è‰¦(å‰ãƒˆãƒ¼ã‚¯0ç•ª)ãŒã„ãŸã‚‰0ç•ªã«å„ªå…ˆé…ç½®
+	if (ASEARCH('ç§˜æ›¸',_characters) >= 0) /*|| (ASEARCH(_sec,_characters) >= 0)*/ {
 		if fs_nametable_secretary[_secid] == 0 {
-			_sec = ANY(”é‘ŠÍ“K‡ƒŠƒXƒg())
-			_secid = –¼‘O‚©‚çŠÍ–ºID(_sec)
+			_sec = ANY(ç§˜æ›¸è‰¦é©åˆãƒªã‚¹ãƒˆ())
+			_secid = åå‰ã‹ã‚‰è‰¦å¨˜ID(_sec)
 		}
 		
 		fs_talker_array[0] = _sec
 		fs_talker_surface[0] = fs_nametable_surface[_secid]
 		fs_talker_id[0] = _secid
 		fs_talker_multi[0] = FS_MultiFromID(_secid)
-		//•K‚¸multi‚ÌŒã
+		//å¿…ãšmultiã®å¾Œ
 		fs_talker_option[0] = FS_ISOption(_secid,0)
 		fs_talker_weapon[0] = FS_ISWeapon(_secid,0)
 		fs_talker_damage[0] = FS_ISDamage(_secid,0)
@@ -1093,11 +1093,11 @@ ConvertABC2Index
 		_cmd_orig = _cmd_orig_array[_i]
 		_txt_orig = _txt_orig_array[_i]
 		
-		_fs_damage_flag = RE_SEARCH(_txt_orig,'ƒ[’†‘å]”j„')
-		_fs_fix_flag = RE_SEARCH(_txt_orig,'ƒC•œ„')
+		_fs_damage_flag = RE_SEARCH(_txt_orig,'ï¼œ[ä¸­å¤§]ç ´ï¼')
+		_fs_fix_flag = RE_SEARCH(_txt_orig,'ï¼œä¿®å¾©ï¼')
 		
-		if SUBSTR(_cmd_orig,0,1) == '—' {
-			//“Á‚É‚â‚é‚±‚Æ‚Í‚È‚¢ ƒXƒ‹[ƒpƒX
+		if SUBSTR(_cmd_orig,0,1) == 'ï¼ ' {
+			//ç‰¹ã«ã‚„ã‚‹ã“ã¨ã¯ãªã„ ã‚¹ãƒ«ãƒ¼ãƒ‘ã‚¹
 		}
 		elseif STRLEN(_cmd_orig) {
 			_processed_count += 1
@@ -1110,16 +1110,16 @@ ConvertABC2Index
 			_cmd_orig = _cmd_array[0]
 			
 			for _ca = 0 ; _ca < _ca_n ; _ca++ {
-				_tlk_orig = ƒGƒCƒŠƒAƒX³‹K‰»(_cmd_str[_ca])
+				_tlk_orig = ã‚¨ã‚¤ãƒªã‚¢ã‚¹æ­£è¦åŒ–(_cmd_str[_ca])
 				
-				_tlk_orig = REPLACE(_tlk_orig,'–¢’²®','')
+				_tlk_orig = REPLACE(_tlk_orig,'æœªèª¿æ•´','')
 			
-				if '”é‘' _in_ _tlk_orig {
+				if 'ç§˜æ›¸' _in_ _tlk_orig {
 					_tlk_orig = _sec
 					_is_secretary = 1
 				}
-				elseif 'ƒ‰ƒ“ƒ_ƒ€' _in_ _tlk_orig {
-					_tlk_orig = REPLACE(_tlk_orig,'ƒ‰ƒ“ƒ_ƒ€','')
+				elseif 'ãƒ©ãƒ³ãƒ€ãƒ ' _in_ _tlk_orig {
+					_tlk_orig = REPLACE(_tlk_orig,'ãƒ©ãƒ³ãƒ€ãƒ ','')
 					_t_index = ConvertABC2Index(_tlk_orig)
 					if STRLEN(_random_chars[_t_index]) == 0 {
 						_random_chars[_t_index] = ANY(FS_NameListEnabledForRandom())
@@ -1127,8 +1127,8 @@ ConvertABC2Index
 					_tlk_orig = _random_chars[_t_index]
 					_is_secretary = 1
 				}
-				elseif '–¢À‘•' _in_ _tlk_orig {
-					_tlk_orig = '–¢À‘•'
+				elseif 'æœªå®Ÿè£…' _in_ _tlk_orig {
+					_tlk_orig = 'æœªå®Ÿè£…'
 					_is_secretary = 0
 				}
 				else {
@@ -1142,7 +1142,7 @@ ConvertABC2Index
 					_id_talker = _found
 				}
 				else {
-					_id = –¼‘O‚©‚çŠÍ–ºID(_tlk_orig)
+					_id = åå‰ã‹ã‚‰è‰¦å¨˜ID(_tlk_orig)
 					_tlk_cnt = ARRAYSIZE(fs_talker_array)
 					_tlk_start = _tlk_cnt
 					for _j = 0 ; _j < _tlk_cnt ; _j++ {
@@ -1158,7 +1158,7 @@ ConvertABC2Index
 					fs_talker_surface[_id_talker] = fs_nametable_surface[_id]
 					fs_talker_id[_id_talker] = _id
 					fs_talker_multi[_id_talker] = FS_MultiFromID(_id)
-					//•K‚¸multi‚ÌŒã
+					//å¿…ãšmultiã®å¾Œ
 					fs_talker_option[_id_talker] = FS_ISOption(_id,_tlk_start)
 					fs_talker_weapon[_id_talker] = FS_ISWeapon(_id,_tlk_start)
 					fs_talker_damage[_id_talker] = FS_ISDamage(_id,_tlk_start)
@@ -1166,12 +1166,12 @@ ConvertABC2Index
 					_tlk_orig = fs_dummy_prefix[_id_talker]
 				}
 				
-				//êŠ‚Í‚±‚±‚Å‚ ‚Á‚Ä‚é
+				//å ´æ‰€ã¯ã“ã“ã§ã‚ã£ã¦ã‚‹
 				if _i == 0 {
 					_fs_disable_clear[_id_talker] = 1
 				}
 				
-				//ƒ‰ƒXƒg’è‹`
+				//ãƒ©ã‚¹ãƒˆå®šç¾©
 				if _ca == (_ca_n - 1) {
 					if _fs_fix_flag {
 						fs_talker_damage_enable[_id_talker] = 0
@@ -1183,8 +1183,8 @@ ConvertABC2Index
 				
 				_cmd_orig += _tlk_orig
 				
-				//ƒT[ƒtƒBƒX•ÏŠ·
-				_cmd_suffix = RE_REPLACE(_cmd_array[_ca+1],'^[0-9‚O-‚X]+','')
+				//ã‚µãƒ¼ãƒ•ã‚£ã‚¹å¤‰æ›
+				_cmd_suffix = RE_REPLACE(_cmd_array[_ca+1],'^[0-9ï¼-ï¼™]+','')
 				
 				_cmd_surface = RE_GETSTR()[0]
 				if _cmd_surface != '' {
@@ -1194,7 +1194,7 @@ ConvertABC2Index
 					_cmd_default = FS_DefaultSurfaceFromSide(_id_talker)
 					
 					_sfold = _cmd_suffix
-					_cmd_suffix = REPLACE(_cmd_suffix,'•ÏŠ·–³‚µ','')
+					_cmd_suffix = REPLACE(_cmd_suffix,'å¤‰æ›ç„¡ã—','')
 					if _sfold != _cmd_suffix {
 						_cmd_default = (_cmd_default / 100) * 100
 					}
@@ -1207,8 +1207,8 @@ ConvertABC2Index
 			}
 						
 			if ( _ca_n <= 0 ) {
-				//ƒT[ƒtƒBƒX•ÏŠ· (ƒT[ƒtƒBƒXw’è‚Ì‚İ)
-				_cmd_orig = RE_REPLACE(_cmd_orig,'^[0-9‚O-‚X]+','')
+				//ã‚µãƒ¼ãƒ•ã‚£ã‚¹å¤‰æ› (ã‚µãƒ¼ãƒ•ã‚£ã‚¹æŒ‡å®šã®ã¿)
+				_cmd_orig = RE_REPLACE(_cmd_orig,'^[0-9ï¼-ï¼™]+','')
 				
 				_cmd_surface = RE_GETSTR()[0]
 				if _cmd_surface != '' {
@@ -1218,7 +1218,7 @@ ConvertABC2Index
 					_cmd_default = FS_DefaultSurfaceFromSide(_id_talker)
 					
 					_sfold = _cmd_suffix
-					_cmd_suffix = REPLACE(_cmd_suffix,'•ÏŠ·–³‚µ','')
+					_cmd_suffix = REPLACE(_cmd_suffix,'å¤‰æ›ç„¡ã—','')
 					if _sfold != _cmd_suffix {
 						_cmd_default = (_cmd_default / 100) * 100
 					}
@@ -1254,8 +1254,8 @@ ConvertABC2Index
 			}
 			
 			if STRLEN(_cmd_orig) {
-				if SUBSTR(_txt_orig,0,1) != 'F' {
-					_txt_orig = 'F' + _txt_orig
+				if SUBSTR(_txt_orig,0,1) != 'ï¼š' {
+					_txt_orig = 'ï¼š' + _txt_orig
 				}
 			}
 			
@@ -1297,7 +1297,7 @@ ConvertABC2Index
 	
 	if STRLEN(_header_script) {
 		_a = IARRAY()
-		_a ,= '—ƒXƒNƒŠƒvƒgF' + _header_script + '\0'
+		_a ,= 'ï¼ ã‚¹ã‚¯ãƒªãƒ—ãƒˆï¼š' + _header_script + '\0'
 		_a ,= _result
 		_a
 	}
@@ -1306,7 +1306,7 @@ ConvertABC2Index
 	}
 }
 
-‚ ‚â‚è‚è‚·EXBalloonInit
+ã‚ã‚„ã‚Šã‚Šã™EXBalloonInit
 {
 	_side = TOINT(_argv[0])
 	
@@ -1315,7 +1315,7 @@ ConvertABC2Index
 	'\_b[image/name_' + STRFORM('$05d',fs_talker_surface[_side]) + '.png,0,0,--option=fixed,--option=background]'
 }
 
-‚ ‚â‚è‚è‚·EXŠg’£•W€•\î
+ã‚ã‚„ã‚Šã‚Šã™EXæ‹¡å¼µæ¨™æº–è¡¨æƒ…
 {
 	_side = TOINT(_argv[0])
 	if _side >= 1 {
@@ -1419,7 +1419,7 @@ OnFSShipListViewPage
 		}
 		
 		_txt_menu = STRFORM('No.$03d ',fs_nametable_surface[_idtable[_i]]/100) + fs_nametable_order[_idtable[_i]] + ' ' + fs_nametable_kanji[_idtable[_i]] + ' (' + fs_nametable_type[_idtable[_i]] + ')'
-		_txt_list += ƒƒjƒ…[(_txt_menu,"OnFSShipListViewSelect1",fs_nametable_kanji[_idtable[_i]],_idtable[_i]) + '\n'
+		_txt_list += ãƒ¡ãƒ‹ãƒ¥ãƒ¼(_txt_menu,"OnFSShipListViewSelect1",fs_nametable_kanji[_idtable[_i]],_idtable[_i]) + '\n'
 	}
 	
 	_txt += _txt_list
@@ -1443,17 +1443,17 @@ OnFSShipListViewPage
 		}
 	}
 	_txt += _pager
-	_txt += " [%(_page_first_text)`%(_page_last_text)]"
+	_txt += " [%(_page_first_text)ï½%(_page_last_text)]"
 	_txt += '\n'
 	
-	//ƒXƒNƒŠƒvƒg•\¦
+	//ã‚¹ã‚¯ãƒªãƒ—ãƒˆè¡¨ç¤º
 	'\_q\![set,choicetimeout,0]'
 	--
 	if _n > 4 {
 		'\b[2]'
 	}
 	--
-	ƒEƒGƒCƒgÁ‹(EVAL("OnFSLV%(fslv_event_id)Message"))
+	ã‚¦ã‚¨ã‚¤ãƒˆæ¶ˆå»(EVAL("OnFSLV%(fslv_event_id)Message"))
 	--
 	'\n\n[half]'
 	--
@@ -1461,13 +1461,13 @@ OnFSShipListViewPage
 	--
 	'\n[half]'
 	--
-	”¼•ªƒƒjƒ…[ŠJn()
+	åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼é–‹å§‹()
 	--
-	”¼•ªƒƒjƒ…[('–ß‚é','Menu_CONFIG')
+	åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼('æˆ»ã‚‹','Menu_CONFIG')
 	--
-	”¼•ªƒƒjƒ…[('•Â‚¶‚é','Close_NOTALK')
+	åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼('é–‰ã˜ã‚‹','Close_NOTALK')
 	--
-	”¼•ªƒƒjƒ…[I—¹()
+	åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†()
 	--
 	'\_q\e'
 }
@@ -1482,33 +1482,33 @@ OnFSShipListViewSelect1
 	
 	if _n > 1 {
 		_txt = ''
-		_odr = ('ƒC','ƒ','ƒn','ƒj','ƒz','ƒw','ƒg','ƒ`','ƒŠ','ƒk')
+		_odr = ('ã‚¤','ãƒ­','ãƒ','ãƒ‹','ãƒ›','ãƒ˜','ãƒˆ','ãƒ','ãƒª','ãƒŒ')
 		
 		for _i = 0 ; _i < _n ; _i++ {
 			if _cursel == _i {
-				ƒƒjƒ…[ƒAƒCƒRƒ“İ’è('image/flag_on.png')
+				ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š('image/flag_on.png')
 			}
 			else {
-				ƒƒjƒ…[ƒAƒCƒRƒ“İ’è('image/flag_off.png')
+				ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š('image/flag_off.png')
 			}
-			_txt_menu = fs_nametable_order[_id] + ' ' + fs_nametable_kanji[_id] + '-' + _odr[_i] + 'Œ^' + ' (' + fs_nametable_type[_id] + ')'
-			_txt += ƒƒjƒ…[(_txt_menu,"OnFSShipListViewSelect2",fs_nametable_kanji[_id],_id,_i) + '\n'
+			_txt_menu = fs_nametable_order[_id] + ' ' + fs_nametable_kanji[_id] + '-' + _odr[_i] + 'å‹' + ' (' + fs_nametable_type[_id] + ')'
+			_txt += ãƒ¡ãƒ‹ãƒ¥ãƒ¼(_txt_menu,"OnFSShipListViewSelect2",fs_nametable_kanji[_id],_id,_i) + '\n'
 		}
 		
 		if _cursel < 0 {
-			ƒƒjƒ…[ƒAƒCƒRƒ“İ’è('image/flag_on.png')
+			ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š('image/flag_on.png')
 		}
 		else {
-			ƒƒjƒ…[ƒAƒCƒRƒ“İ’è('image/flag_off.png')
+			ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š('image/flag_off.png')
 		}
-		_txt += '\n[half]' + ƒƒjƒ…[("ƒ‰ƒ“ƒ_ƒ€","OnFSShipListViewSelect2",fs_nametable_kanji[_id],_id,'-1') + '\n'
+		_txt += '\n[half]' + ãƒ¡ãƒ‹ãƒ¥ãƒ¼("ãƒ©ãƒ³ãƒ€ãƒ ","OnFSShipListViewSelect2",fs_nametable_kanji[_id],_id,'-1') + '\n'
 		
-		ƒƒjƒ…[ƒAƒCƒRƒ“İ’è('•W€')
+		ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š('æ¨™æº–')
 		
-		//ƒXƒNƒŠƒvƒg•\¦
+		//ã‚¹ã‚¯ãƒªãƒ—ãƒˆè¡¨ç¤º
 		'\_q\![set,choicetimeout,0]'
 		--
-		ƒEƒGƒCƒgÁ‹(EVAL("OnFSLV%(fslv_event_id)Message2"))
+		ã‚¦ã‚¨ã‚¤ãƒˆæ¶ˆå»(EVAL("OnFSLV%(fslv_event_id)Message2"))
 		--
 		'\n\n[half]'
 		--
@@ -1516,13 +1516,13 @@ OnFSShipListViewSelect1
 		--
 		'\n[half]'
 		--
-		”¼•ªƒƒjƒ…[ŠJn()
+		åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼é–‹å§‹()
 		--
-		”¼•ªƒƒjƒ…[('–ß‚é','OnFSShipListViewRef',fslv_event_id,fs_nametable_kanji[_id],fslv_limit_chars)
+		åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼('æˆ»ã‚‹','OnFSShipListViewRef',fslv_event_id,fs_nametable_kanji[_id],fslv_limit_chars)
 		--
-		”¼•ªƒƒjƒ…[('•Â‚¶‚é','Close_NOTALK')
+		åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼('é–‰ã˜ã‚‹','Close_NOTALK')
 		--
-		”¼•ªƒƒjƒ…[I—¹()
+		åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†()
 		--
 		'\_q\e'
 	}
@@ -1531,7 +1531,7 @@ OnFSShipListViewSelect1
 	}
 }
 
-OnFSShipListViewSelect2ƒzƒo[
+OnFSShipListViewSelect2ãƒ›ãƒãƒ¼
 {
 	_id = TOINT(reference[3])
 	_mid = TOINT(reference[4])
@@ -1644,7 +1644,7 @@ FS_InitScopeTranslator
 	fs_scope_translator_count = 0
 }
 
-‚ ‚â‚è‚è‚·EXƒXƒR[ƒvƒgƒ‰ƒ“ƒXƒŒ[ƒ^
+ã‚ã‚„ã‚Šã‚Šã™EXã‚¹ã‚³ãƒ¼ãƒ—ãƒˆãƒ©ãƒ³ã‚¹ãƒ¬ãƒ¼ã‚¿
 {
 	_side = _argv[0]
 	_real_side = 0
@@ -1692,18 +1692,18 @@ FS_InitScopeTranslator
 	}
 	
 	if _found < 0 {
-		_script += '\w9\c' + ‚ ‚â‚è‚è‚·EXBalloonInit(_side)
+		_script += '\w9\c' + ã‚ã‚„ã‚Šã‚Šã™EXBalloonInit(_side)
 	}
 	_script
 }
 
-Œ»İƒJƒ^ƒJƒi
+ç¾åœ¨æ™‚åˆ»ã‚«ã‚¿ã‚«ãƒŠ
 {
 	_t = GETTIME()
 	_s = STRFORM("$02d$02d",_t[4],_t[5])
 
 	_sa = (SUBSTR(_s,0,1),SUBSTR(_s,1,1),SUBSTR(_s,2,1),SUBSTR(_s,3,1))
-	_st = ('ƒ}ƒ‹','ƒqƒg','ƒtƒ^','ƒTƒ“','ƒˆƒ“','ƒS[','ƒƒN','ƒiƒi','ƒnƒ`','ƒLƒ…[')
+	_st = ('ãƒãƒ«','ãƒ’ãƒˆ','ãƒ•ã‚¿','ã‚µãƒ³','ãƒ¨ãƒ³','ã‚´ãƒ¼','ãƒ­ã‚¯','ãƒŠãƒŠ','ãƒãƒ','ã‚­ãƒ¥ãƒ¼')
 
 	_result = ''
 	for _i = 0 ; _i < 4 ; _i++ {
@@ -1716,7 +1716,7 @@ OnTranslateInternal.ZZZ_POST_PROCESS
 {
 	_text = _argv[0]
 	
-	while RE_SEARCH(_text,'\\_a\[ƒAƒ“ƒJ[ƒc[ƒ‹ƒ`ƒbƒv,(.+?)\\_a') {
+	while RE_SEARCH(_text,'\\_a\[ã‚¢ãƒ³ã‚«ãƒ¼ãƒ„ãƒ¼ãƒ«ãƒãƒƒãƒ—,(.+?)\\_a') {
 		_p = RE_GETPOS[0]
 		_l = RE_GETLEN[0]
 		_s = RE_GETSTR[1]
@@ -1726,7 +1726,7 @@ OnTranslateInternal.ZZZ_POST_PROCESS
 	}
 	
 	if SHIORI3FW.Eventid == 'OnGhostChanging' {
-		_text = REPLACE(_text,'\e','\e' + ”é‘ŠÍ())
+		_text = REPLACE(_text,'\e','\e' + ç§˜æ›¸è‰¦())
 	}
 	
 	_text
@@ -1737,7 +1737,7 @@ OnAnchorToolTipNoteReplaced : void
 	//NOOP
 }
 
-ƒoƒ‹[ƒ“ƒc[ƒ‹ƒ`ƒbƒvOnAnchorToolTipNoteReplaced
+ãƒãƒ«ãƒ¼ãƒ³ãƒ„ãƒ¼ãƒ«ãƒãƒƒãƒ—OnAnchorToolTipNoteReplaced
 {
 	reference[2]
 }

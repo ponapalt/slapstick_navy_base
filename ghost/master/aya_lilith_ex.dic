@@ -1,58 +1,58 @@
 /*---------------------------------------------------------------------
-	ŠÈˆÕ‹L–@•ÏŠ·ƒGƒ“ƒWƒ“u‚ ‚â‚è‚è‚·/EXv
+	ç°¡æ˜“è¨˜æ³•å¤‰æ›ã‚¨ãƒ³ã‚¸ãƒ³ã€Œã‚ã‚„ã‚Šã‚Šã™/EXã€
 	
-	‹L–@i“ª‚Ì¯•Ê1•¶š‚ÍƒJƒXƒ^ƒ€‰Â”\j
+	è¨˜æ³•ï¼ˆé ­ã®è­˜åˆ¥1æ–‡å­—ã¯ã‚«ã‚¹ã‚¿ãƒ å¯èƒ½ï¼‰
 	
-	ƒG‚O‚QF‚Ù‚°‚Ù‚°`
-	ƒe‚P‚QFi‚Ù‚°‚Ù‚°b‚Ó‚ª‚Ó‚ªb‚Ó‚É‚á‚Ó‚É‚áj`
-	ƒeÁ@F‚Ç‚±‚¢‚Á‚½`I
-	“ñl@Fƒoƒ‹ƒXI
-	ƒG‚O‚Ru‚±‚ñ‚È‘‚«•û‚à‚Å‚«‚é‚æv
+	ã‚¨ï¼ï¼’ï¼šã»ã’ã»ã’ï½
+	ãƒ†ï¼‘ï¼’ï¼šï¼ˆã»ã’ã»ã’ï½œãµãŒãµãŒï½œãµã«ã‚ƒãµã«ã‚ƒï¼‰ï½
+	ãƒ†æ¶ˆã€€ï¼šã©ã“ã„ã£ãŸï½ï¼
+	äºŒäººã€€ï¼šãƒãƒ«ã‚¹ï¼
+	ã‚¨ï¼ï¼“ã€Œã“ã‚“ãªæ›¸ãæ–¹ã‚‚ã§ãã‚‹ã‚ˆã€
 	
-	‘Ò‚¿–³‚µƒG‚O‚TF //\w3@u‘Ò–³v‚Å‚à‰Â
-	‘Ò‚¿ƒ[ƒƒG‚O‚UF //‚Ü‚Á‚½‚­‚È‚µ@u‘Ò‚Ov‚Å‚à‰Â
-	‘Ò‚¿‘½‚ßƒG‚O‚WF //\w9 x 4@u‘Ò‘½v‚Å‚à‰Â
-	‰üs–³‚µƒG‚O‚QF //‰üs‚µ‚È‚¢
-	ƒNƒŠƒbƒN‘Ò‚¿ƒG‚O‚SF //\x
-	‰üs‘OƒG‚O‚RF //‰üsEƒEƒGƒCƒg‘O‚É•\î‚ğ•Ï‚¦‚é
+	å¾…ã¡ç„¡ã—ã‚¨ï¼ï¼•ï¼š //\w3ã€€ã€Œå¾…ç„¡ã€ã§ã‚‚å¯
+	å¾…ã¡ã‚¼ãƒ­ã‚¨ï¼ï¼–ï¼š //ã¾ã£ãŸããªã—ã€€ã€Œå¾…ï¼ã€ã§ã‚‚å¯
+	å¾…ã¡å¤šã‚ã‚¨ï¼ï¼˜ï¼š //\w9 x 4ã€€ã€Œå¾…å¤šã€ã§ã‚‚å¯
+	æ”¹è¡Œç„¡ã—ã‚¨ï¼ï¼’ï¼š //æ”¹è¡Œã—ãªã„
+	ã‚¯ãƒªãƒƒã‚¯å¾…ã¡ã‚¨ï¼ï¼”ï¼š //\x
+	æ”¹è¡Œå‰ã‚¨ï¼ï¼“ï¼š //æ”¹è¡Œãƒ»ã‚¦ã‚¨ã‚¤ãƒˆå‰ã«è¡¨æƒ…ã‚’å¤‰ãˆã‚‹
 	
-	iƒ†[ƒUj‚³‚ñI
+	ï¼ˆãƒ¦ãƒ¼ã‚¶ï¼‰ã•ã‚“ï¼
 	
-	”‚±‚ê‚ÍƒRƒƒ“ƒg‚Å‚·
+	ï¼ƒã“ã‚Œã¯ã‚³ãƒ¡ãƒ³ãƒˆã§ã™
 	
-	—İ’èFƒpƒbƒVƒuƒ‚[ƒh
-	—İ’èFƒNƒCƒbƒNƒZƒNƒVƒ‡ƒ“
-	—İ’èFƒ^ƒCƒ€ƒAƒEƒg1000uŠÔØ‚êv //<-’PˆÊƒ~ƒŠ•bAŠÔØ‚êA‚ğŒÄo
+	ï¼ è¨­å®šï¼šãƒ‘ãƒƒã‚·ãƒ–ãƒ¢ãƒ¼ãƒ‰
+	ï¼ è¨­å®šï¼šã‚¯ã‚¤ãƒƒã‚¯ã‚»ã‚¯ã‚·ãƒ§ãƒ³
+	ï¼ è¨­å®šï¼šã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆ1000ã€Œæ™‚é–“åˆ‡ã‚Œã€ //<-å˜ä½ãƒŸãƒªç§’ã€æ™‚é–“åˆ‡ã‚Œã€ã‚’å‘¼å‡º
 	
-	//b‹æØ‚èA1‚Â‚ß‚Í•\¦•¶š—ñAˆÈ~‚ÍƒCƒxƒ“ƒg–¼‚Æ‚»‚Ì’Ç‰Áî•ñ
-	//ƒCƒxƒ“ƒg–¼ŠÖ”–¼‚Æ‚Å‚«‚éê‡‚ª‚ ‚é
-	//  E‚ ‚â‚è‚è‚·ŠÂ‹«‚Ì‚·‚×‚ÄAOnChoiceSelect‚ÉEVAL‚Å×HAOn‚Å‚Í‚¶‚Ü‚é•¶š—ñ
-	—ƒƒjƒ…[F‚³‚ñ‚Õ‚é‚PbSample1Execute
-	—”¼•ªƒƒjƒ…[F‚³‚ñ‚Õ‚é‚Qb‚³‚ñ‚Õ‚é‚QÀs
-	—‰üs‘½‚ßƒƒjƒ…[F‚³‚ñ‚Õ‚é‚RbOnTest3ExecbR0
-	—ƒNƒŠƒbƒN‘Ò‚¿ƒƒjƒ…[F‚³‚ñ‚Õ‚é‚Sb‚³‚ñ‚Õ‚é4Às //‚±‚Ì’¼Œã‚ÅƒNƒŠƒbƒN‘Ò‚¿(\x)Às
+	//ï½œåŒºåˆ‡ã‚Šã€1ã¤ã‚ã¯è¡¨ç¤ºæ–‡å­—åˆ—ã€ä»¥é™ã¯ã‚¤ãƒ™ãƒ³ãƒˆåã¨ãã®è¿½åŠ æƒ…å ±
+	//ã‚¤ãƒ™ãƒ³ãƒˆåï¼é–¢æ•°åã¨ã§ãã‚‹å ´åˆãŒã‚ã‚‹
+	//  ãƒ»ã‚ã‚„ã‚Šã‚Šã™ç’°å¢ƒã®ã™ã¹ã¦ã€OnChoiceSelectã«EVALã§ç´°å·¥ã€Onã§ã¯ã˜ã¾ã‚‹æ–‡å­—åˆ—
+	ï¼ ãƒ¡ãƒ‹ãƒ¥ãƒ¼ï¼šã•ã‚“ã·ã‚‹ï¼‘ï½œSample1Execute
+	ï¼ åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼ï¼šã•ã‚“ã·ã‚‹ï¼’ï½œã•ã‚“ã·ã‚‹ï¼’å®Ÿè¡Œ
+	ï¼ æ”¹è¡Œå¤šã‚ãƒ¡ãƒ‹ãƒ¥ãƒ¼ï¼šã•ã‚“ã·ã‚‹ï¼“ï½œOnTest3Execï½œR0
+	ï¼ ã‚¯ãƒªãƒƒã‚¯å¾…ã¡ãƒ¡ãƒ‹ãƒ¥ãƒ¼ï¼šã•ã‚“ã·ã‚‹ï¼”ï½œã•ã‚“ã·ã‚‹4å®Ÿè¡Œ //ã“ã®ç›´å¾Œã§ã‚¯ãƒªãƒƒã‚¯å¾…ã¡(\x)å®Ÿè¡Œ
 	
-	‚·‚×‚Ä
+	ã™ã¹ã¦
 	<<"
-	ƒG‚O‚QF‚Ä‚·‚ÆI
+	ã‚¨ï¼ï¼’ï¼šã¦ã™ã¨ï¼
 	">>
-	‚Ì‚æ‚¤‚ÉˆÍ‚Ş‚±‚ÆiAYA•¡”s‹L–@j
+	ã®ã‚ˆã†ã«å›²ã‚€ã“ã¨ï¼ˆAYAè¤‡æ•°è¡Œè¨˜æ³•ï¼‰
 	
-	ƒ‰ƒ“ƒ_ƒ€ƒg[ƒN‚Ì‚İ
+	ãƒ©ãƒ³ãƒ€ãƒ ãƒˆãƒ¼ã‚¯ã®ã¿
 	<<'
-	ƒe‚P‚OF‚Ä‚·‚Æ‚¾‚ËB
+	ãƒ†ï¼‘ï¼ï¼šã¦ã™ã¨ã ã­ã€‚
 	'>>
-	‚Ì‚æ‚¤‚É‚È‚è‚Ü‚·B(‚‘¬‰»‚Ì‚½‚ß)
+	ã®ã‚ˆã†ã«ãªã‚Šã¾ã™ã€‚(é«˜é€ŸåŒ–ã®ãŸã‚)
 	
-	•â•ŠÖ” (’Êí‚Í×H•s—v)
-	‚ ‚â‚è‚è‚·EXSurfaceTranslate(H‘¤,ƒT[ƒtƒBƒX”Ô†)
-	 -> •Ô‚èƒT[ƒtƒBƒX”Ô†
-	‚ ‚â‚è‚è‚·EXSakuraScriptŠO•”ƒgƒ‰ƒ“ƒXƒŒ[ƒ^(ƒXƒNƒŠƒvƒg)
-	 -> •Ô‚è•ÏŠ·ŒãƒXƒNƒŠƒvƒg
+	è£œåŠ©é–¢æ•° (é€šå¸¸ã¯ç´°å·¥ä¸è¦)
+	ã‚ã‚„ã‚Šã‚Šã™EXSurfaceTranslate(ï¼Ÿå´,ã‚µãƒ¼ãƒ•ã‚£ã‚¹ç•ªå·)
+	 -> è¿”ã‚Šã‚µãƒ¼ãƒ•ã‚£ã‚¹ç•ªå·
+	ã‚ã‚„ã‚Šã‚Šã™EXSakuraScriptå¤–éƒ¨ãƒˆãƒ©ãƒ³ã‚¹ãƒ¬ãƒ¼ã‚¿(ã‚¹ã‚¯ãƒªãƒ—ãƒˆ)
+	 -> è¿”ã‚Šå¤‰æ›å¾Œã‚¹ã‚¯ãƒªãƒ—ãƒˆ
 	
 ---------------------------------------------------------------------*/
 
-//---- ‚ ‚â‚è‚è‚·EX‰Šú‰» --------------------------------------------------------------
+//---- ã‚ã‚„ã‚Šã‚Šã™EXåˆæœŸåŒ– --------------------------------------------------------------
 OnSystemLoad.AAA_AYLEX
 {
 	timeout_label = ''
@@ -61,7 +61,7 @@ OnSystemLoad.AAA_AYLEX
 	
 	AYALilithEX = 1
 	
-	_a = GETFUNCLIST('‚ ‚â‚è‚è‚·EXƒwƒbƒ_')
+	_a = GETFUNCLIST('ã‚ã‚„ã‚Šã‚Šã™EXãƒ˜ãƒƒãƒ€')
 	
 	AYLex_CHAR_HEADER = IARRAY
 	AYLex_CHAR_REGEX = ''
@@ -70,7 +70,7 @@ OnSystemLoad.AAA_AYLEX
 	
 	_n = ARRAYSIZE(_a)
 	for _i = 0 ; _i < _n ; _i++ {
-		_side = TOINT(ZEN2HAN(REPLACE(_a[_i],'‚ ‚â‚è‚è‚·EXƒwƒbƒ_','')))
+		_side = TOINT(ZEN2HAN(REPLACE(_a[_i],'ã‚ã‚„ã‚Šã‚Šã™EXãƒ˜ãƒƒãƒ€','')))
 		_var = EVAL(_a[_i])
 		
 		AYLex_CHAR_HEADER[_side] = _var
@@ -82,11 +82,11 @@ OnSystemLoad.AAA_AYLEX
 	
 	AYLex_DEFAULT_SURFACE = (0,10)
 	
-	_a = GETFUNCLIST('‚ ‚â‚è‚è‚·EX•W€•\î')
+	_a = GETFUNCLIST('ã‚ã‚„ã‚Šã‚Šã™EXæ¨™æº–è¡¨æƒ…')
 	
 	_n = ARRAYSIZE(_a)
 	for _i = 0 ; _i < _n ; _i++ {
-		_side = TOINT(ZEN2HAN(REPLACE(_a[_i],'‚ ‚â‚è‚è‚·EX•W€•\î','')))
+		_side = TOINT(ZEN2HAN(REPLACE(_a[_i],'ã‚ã‚„ã‚Šã‚Šã™EXæ¨™æº–è¡¨æƒ…','')))
 		_var = TOINT(EVAL(_a[_i]))
 		
 		AYLex_DEFAULT_SURFACE[_side] = _var
@@ -94,31 +94,31 @@ OnSystemLoad.AAA_AYLEX
 	
 	
 	AYLex_SakuraScript_Wait_Insert = 0
-	if ISFUNC('‚ ‚â‚è‚è‚·EXSakuraScript•¶ƒEƒGƒCƒgx‰‡') {
-		AYLex_SakuraScript_Wait_Insert = ‚ ‚â‚è‚è‚·EXSakuraScript•¶ƒEƒGƒCƒgx‰‡
+	if ISFUNC('ã‚ã‚„ã‚Šã‚Šã™EXSakuraScriptæ–‡ã‚¦ã‚¨ã‚¤ãƒˆæ”¯æ´') {
+		AYLex_SakuraScript_Wait_Insert = ã‚ã‚„ã‚Šã‚Šã™EXSakuraScriptæ–‡ã‚¦ã‚¨ã‚¤ãƒˆæ”¯æ´
 	}
 	
-	AYLex_SakuraScript_External_Translator = ISFUNC('‚ ‚â‚è‚è‚·EXSakuraScriptŠO•”ƒgƒ‰ƒ“ƒXƒŒ[ƒ^')
-	AYLex_SakuraScript_Side_Translator = ISFUNC('‚ ‚â‚è‚è‚·EXƒXƒR[ƒvƒgƒ‰ƒ“ƒXƒŒ[ƒ^')
+	AYLex_SakuraScript_External_Translator = ISFUNC('ã‚ã‚„ã‚Šã‚Šã™EXSakuraScriptå¤–éƒ¨ãƒˆãƒ©ãƒ³ã‚¹ãƒ¬ãƒ¼ã‚¿')
+	AYLex_SakuraScript_Side_Translator = ISFUNC('ã‚ã‚„ã‚Šã‚Šã™EXã‚¹ã‚³ãƒ¼ãƒ—ãƒˆãƒ©ãƒ³ã‚¹ãƒ¬ãƒ¼ã‚¿')
 	
-	AYLex_surface_translate_name = '‚ ‚â‚è‚è‚·EXSurfaceTranslate'
+	AYLex_surface_translate_name = 'ã‚ã‚„ã‚Šã‚Šã™EXSurfaceTranslate'
 	AYLex_surface_translate_found = ISFUNC(AYLex_surface_translate_name)
 	
-	AYLex_balloon_translate_name = '‚ ‚â‚è‚è‚·EXBalloonTranslate'
+	AYLex_balloon_translate_name = 'ã‚ã‚„ã‚Šã‚Šã™EXBalloonTranslate'
 	AYLex_balloon_translate_found = ISFUNC(AYLex_balloon_translate_name)
 	
-	AYLex_balloon_init_name = '‚ ‚â‚è‚è‚·EXBalloonInit'
+	AYLex_balloon_init_name = 'ã‚ã‚„ã‚Šã‚Šã™EXBalloonInit'
 	AYLex_balloon_init_found = ISFUNC(AYLex_balloon_init_name)
 	
-	AYLex_aylex_translate_name = '‚ ‚â‚è‚è‚·EXPreTranslate'
+	AYLex_aylex_translate_name = 'ã‚ã‚„ã‚Šã‚Šã™EXPreTranslate'
 	AYLex_aylex_translate_found = ISFUNC(AYLex_aylex_translate_name)
 	
-	//flagship‚Å‚Â‚©‚¤
-	AYLex_surface_find_pattern_char = '[0-9.,‚O-‚XDCÁb‚‚ƒo]'
+	//flagshipã§ã¤ã‹ã†
+	AYLex_surface_find_pattern_char = '[0-9.,ï¼-ï¼™ï¼ï¼Œæ¶ˆbï½‚ãƒ]'
 	
 }
 
-//---- ‚ ‚â‚è‚è‚·EXƒf[ƒ^ŠJ•ú --------------------------------------------------------------
+//---- ã‚ã‚„ã‚Šã‚Šã™EXãƒ‡ãƒ¼ã‚¿é–‹æ”¾ --------------------------------------------------------------
 OnSystemUnload.AAA_AYLEX
 {
 	_erasevar = <<'
@@ -143,12 +143,12 @@ OnSystemUnload.AAA_AYLEX
 	menu_icon_head
 	'>>
 	
-	_erasevar = RE_REPLACE(_erasevar,'[ @\t]','')
+	_erasevar = RE_REPLACE(_erasevar,'[ ã€€\t]','')
 	ERASEVAR(SPLIT(_erasevar,C_CRLF))
 	
 }
 
-//---- ‚ ‚â‚è‚è‚·EXƒgƒ‰ƒ“ƒXƒŒ[ƒ^ --------------------------------------------------------------
+//---- ã‚ã‚„ã‚Šã‚Šã™EXãƒˆãƒ©ãƒ³ã‚¹ãƒ¬ãƒ¼ã‚¿ --------------------------------------------------------------
 OnTranslateInternal.AAA_AYLEX
 {
 	if SUBSTR(SHIORI3FW.Eventid,0,3) == 'On_' {
@@ -158,7 +158,7 @@ OnTranslateInternal.AAA_AYLEX
 	ProcessSpecialSyntax(_argv[0])
 }
 
-//---- ƒeƒLƒXƒg‚Ì‚İƒtƒBƒ‹ƒ^ --------------------------------------------------------------
+//---- ãƒ†ã‚­ã‚¹ãƒˆã®ã¿ãƒ•ã‚£ãƒ«ã‚¿ --------------------------------------------------------------
 AYALilithEX.TextOnlyTranslator
 {
 	_string = RE_SPLIT(_argv[0],'\\(\\|q\[.*?\]\[.*?\]|[!&8cfijmpqsn]\[.*?\]|[-*+014567bcehntuvxz]|_[ablmsuvw]\[.*?\]|__(t|[qw]\[.*?\])|_[!?+nqsV]|[sipw][0-9])')
@@ -178,28 +178,28 @@ AYALilithEX.TextOnlyTranslator
 	_tr
 }
 
-//---- ƒeƒLƒXƒg•ÏŠ·•”i‹å“Ç“_ƒEƒGƒCƒgj --------------------------------------------------------------
+//---- ãƒ†ã‚­ã‚¹ãƒˆå¤‰æ›éƒ¨ï¼ˆå¥èª­ç‚¹ã‚¦ã‚¨ã‚¤ãƒˆï¼‰ --------------------------------------------------------------
 AYALilithEX.TextOnlyTranslatorFunc
 {
-	//_argv[0] = ’uŠ·‘ÎÛƒeƒLƒXƒg
-	//_argv[1] = ƒNƒCƒbƒNƒZƒNƒVƒ‡ƒ““à‚©”Û‚©
+	//_argv[0] = ç½®æ›å¯¾è±¡ãƒ†ã‚­ã‚¹ãƒˆ
+	//_argv[1] = ã‚¯ã‚¤ãƒƒã‚¯ã‚»ã‚¯ã‚·ãƒ§ãƒ³å†…ã‹å¦ã‹
 	
 	_text = _argv[0]
 	
-	_text = REPLACE(_text,'d','c')
-	_text = RE_REPLACE(_text,'[i(](ƒ†[ƒU.*|‚ä[‚´.*)[)j]',AYALilithEX.UserNameFunc())
+	_text = REPLACE(_text,'â€¥','â€¦')
+	_text = RE_REPLACE(_text,'[ï¼ˆ(](ãƒ¦ãƒ¼ã‚¶.*|ã‚†ãƒ¼ã–.*)[)ï¼‰]',AYALilithEX.UserNameFunc())
 	
 	if ! _argv[1] {
-		_text = RE_REPLACEEX(_text, '([Ac])(?=.)', '$1\\w5')
-		_text = RE_REPLACEEX(_text, '([BIHvx])(?=[^BAIHvx])', '$1\\w9')
+		_text = RE_REPLACEEX(_text, '([ã€â€¦])(?=.)', '$1\\w5')
+		_text = RE_REPLACEEX(_text, '([ã€‚ï¼ï¼Ÿã€ã€])(?=[^ã€‚ã€ï¼ï¼Ÿã€ã€])', '$1\\w9')
 	}
 	_text
 }
 
-//---- ƒ†[ƒU–¼ˆ— --------------------------------------------------------------
+//---- ãƒ¦ãƒ¼ã‚¶åå‡¦ç† --------------------------------------------------------------
 AYALilithEX.UserNameFunc
 {
-	_fname = 'ƒ†[ƒU–¼ˆ—'
+	_fname = 'ãƒ¦ãƒ¼ã‚¶åå‡¦ç†'
 	if ISFUNC(_fname) {
 		EVAL(_fname + '(username)')
 	}
@@ -208,19 +208,19 @@ AYALilithEX.UserNameFunc
 	}
 }
 
-//---- ƒ`ƒFƒCƒ“E‘I‘ğ --------------------------------------------------------------
+//---- ãƒã‚§ã‚¤ãƒ³ãƒ»é¸æŠ --------------------------------------------------------------
 ProcessSpecialSyntax
 {
 	_txt = _argv[0]
 	
-	_arr = RE_SPLIT(_txt,'\r\n[=]{4,}\r\n',2) //=====‹æØ‚è‚Åchain
+	_arr = RE_SPLIT(_txt,'\r\n[=ï¼]{4,}\r\n',2) //=====åŒºåˆ‡ã‚Šã§chain
 	if STRLEN(_arr[1]) {
 		SHIORI3FW.StartChainTalkScriptDirect(_arr[1])
 	}
 	
 	_txt = _arr[0]
 	
-	_arr = RE_SPLIT(_txt,'\r\n[-\[|]{4,}\r\n') //-----‹æØ‚è‚Å•¡”ƒg[ƒNRAND‘I‘ğ
+	_arr = RE_SPLIT(_txt,'\r\n[-â€•ãƒ¼ï¼]{4,}\r\n') //-----åŒºåˆ‡ã‚Šã§è¤‡æ•°ãƒˆãƒ¼ã‚¯RANDé¸æŠ
 
 	if GETTYPE(_arr) == 4 {
 		_txt = _arr[RAND(ARRAYSIZE(_arr))]
@@ -232,7 +232,7 @@ ProcessSpecialSyntax
 	ProcessAYALilithSyntax(_txt)
 }
 
-//---- ‚ ‚â‚è‚è‚·EX‹L–@ƒTƒuiƒJƒbƒR‚ÅˆÍ‚Ü‚ê‚½•â•‹L–@j --------------------------------------------------------------
+//---- ã‚ã‚„ã‚Šã‚Šã™EXè¨˜æ³•ã‚µãƒ–ï¼ˆã‚«ãƒƒã‚³ã§å›²ã¾ã‚ŒãŸè£œåŠ©è¨˜æ³•ï¼‰ --------------------------------------------------------------
 ProcessAYALilithSyntaxSub
 {
 	_text = _argv[0]
@@ -240,7 +240,7 @@ ProcessAYALilithSyntaxSub
 		_text = AYALilithEX.TextOnlyTranslator(_text,'AYALilithEX.TextOnlyTranslatorFunc')
 	}
 	
-	while RE_SEARCH(_text,'[(i](.+?[\|b].+?|[H‚g][0-9‚O-‚X]+)[)j]') {
+	while RE_SEARCH(_text,'[(ï¼ˆ](.+?[\|ï½œ].+?|[Hï¼¨][0-9ï¼-ï¼™]+)[)ï¼‰]') {
 		_p = RE_GETPOS[0]
 		_l = RE_GETLEN[0]
 		_s = RE_GETSTR[1]
@@ -250,12 +250,12 @@ ProcessAYALilithSyntaxSub
 		_text = ERASE(_text,_p,_l)
 
 		_hist = ''
-		if SUBSTR(_x,0,1) == 'H' { //—š—ğ
+		if SUBSTR(_x,0,1) == 'H' { //å±¥æ­´
 			_histnum = TOINT(SUBSTR(_x,1,9999))
 			_hist = AYLex_Kakko_History[_histnum-1]
 		}
 		else {
-			_hist = ANY(RE_SPLIT(_s,'[|b]'));
+			_hist = ANY(RE_SPLIT(_s,'[|ï½œ]'));
 		}
 		_text = INSERT(_text,_p,_hist)
 		AYLex_Kakko_History ,= _hist
@@ -264,7 +264,7 @@ ProcessAYALilithSyntaxSub
 	_text
 }
 
-//---- ‚ ‚â‚è‚è‚·EX‹L–@ƒƒCƒ“ --------------------------------------------------------------
+//---- ã‚ã‚„ã‚Šã‚Šã™EXè¨˜æ³•ãƒ¡ã‚¤ãƒ³ --------------------------------------------------------------
 ProcessAYALilithSyntax
 {
 	timeout_label = ''
@@ -289,7 +289,7 @@ ProcessAYALilithSyntax
 		}
 	}
 
-	if (ARRAYSIZE(_txtarray) <= 1) && (RE_SEARCH(_txtarray[0],'^[^\\]*(' + AYLex_CHAR_REGEX + ')[^\\]*?[¢uF]') == 0) {
+	if (ARRAYSIZE(_txtarray) <= 1) && (RE_SEARCH(_txtarray[0],'^[^\\]*(' + AYLex_CHAR_REGEX + ')[^\\]*?[ï½¢ã€Œï¼š]') == 0) {
 		_script = _txtarray[0]
 		if AYLex_SakuraScript_Wait_Insert {
 			_script = ProcessAYALilithSyntaxSub(_script,0)
@@ -298,7 +298,7 @@ ProcessAYALilithSyntax
 			_script = ProcessAYALilithSyntaxSub(_script,1)
 		}
 		if AYLex_SakuraScript_External_Translator {
-			void EVAL('_script = ‚ ‚â‚è‚è‚·EXSakuraScriptŠO•”ƒgƒ‰ƒ“ƒXƒŒ[ƒ^(_script)')
+			void EVAL('_script = ã‚ã‚„ã‚Šã‚Šã™EXSakuraScriptå¤–éƒ¨ãƒˆãƒ©ãƒ³ã‚¹ãƒ¬ãƒ¼ã‚¿(_script)')
 		}
 		_script
 		return
@@ -334,39 +334,39 @@ ProcessAYALilithSyntax
 				_txt = _txt_exit
 			}
 
-			if RE_SEARCH(_txt,'^[#”]') { //”ƒRƒƒ“ƒg
-				; //‚È‚É‚à‚µ‚È‚¢
+			if RE_SEARCH(_txt,'^[#ï¼ƒ]') { //ï¼ƒã‚³ãƒ¡ãƒ³ãƒˆ
+				; //ãªã«ã‚‚ã—ãªã„
 			}
-			elseif RE_SEARCH(_txt,'^(.*?)([Fƒ].*?|[¢u].*?[v£]?)$') {
+			elseif RE_SEARCH(_txt,'^(.*?)([ï¼šï¼œ].*?|[ï½¢ã€Œ].*?[ã€ï½£]?)$') {
 				_cmd_orig = RE_GETSTR[1]
 				_txt_orig = RE_GETSTR[2]
 				
-				if RE_SEARCH(_txt_orig,'^[Fƒ](.*)$') {
+				if RE_SEARCH(_txt_orig,'^[ï¼šï¼œ](.*)$') {
 					_txt_orig = RE_GETSTR[1]
 					_kagikakko_flag = 0
 				}
-				elseif RE_SEARCH(_txt_orig,'^[¢u](.*?)[v£]$') {
+				elseif RE_SEARCH(_txt_orig,'^[ï½¢ã€Œ](.*?)[ã€ï½£]$') {
 					_txt_orig = RE_GETSTR[1]
 					_kagikakko_flag = 0
 				}
-				elseif RE_SEARCH(_txt_orig,'^[¢u](.*?)$') {
+				elseif RE_SEARCH(_txt_orig,'^[ï½¢ã€Œ](.*?)$') {
 					_txt_orig = RE_GETSTR[1]
 					_kagikakko_flag = 1
 				}
 				
-				_cmd_orig = RE_REPLACE(_cmd_orig,'y.+?z','')
+				_cmd_orig = RE_REPLACE(_cmd_orig,'ã€.+?ã€‘','')
 				_cond = RE_GETSTR[0]
 				
-				_cmd_orig = RE_REPLACE(_cmd_orig,'[@ \t]','')
+				_cmd_orig = RE_REPLACE(_cmd_orig,'[ã€€ \t]','')
 				
 				if STRLEN(_cond) > 0 {
-					if RE_SEARCH(_cond,'^y[@ \t]*’¼‘O.*?”Û’è[@ \t]*?z$') {
+					if RE_SEARCH(_cond,'^ã€[ã€€ \t]*ç›´å‰.*?å¦å®š[ã€€ \t]*?ã€‘$') {
 						_cond_result = (_last_cond_result == 0)
 					}
-					elseif RE_SEARCH(_cond,'^y[@ \t]*’¼‘O.*?[@ \t]*?z$') {
+					elseif RE_SEARCH(_cond,'^ã€[ã€€ \t]*ç›´å‰.*?[ã€€ \t]*?ã€‘$') {
 						_cond_result = _last_cond_result
 					}
-					elseif RE_SEARCH(_cond,'^y[@ \t]*(?:‚»‚êˆÈŠO|else)[@ \t]*?z$') {
+					elseif RE_SEARCH(_cond,'^ã€[ã€€ \t]*(?:ãã‚Œä»¥å¤–|else)[ã€€ \t]*?ã€‘$') {
 						_cond_result = (_else_cond_result == 0)
 					}
 					else {
@@ -383,16 +383,16 @@ ProcessAYALilithSyntax
 					_else_cond_result = 0
 				}
 				
-				//ğŒ•ªŠòON‚È‚çGO (‚©‚ç‚Á‚Û‚Ìê‡ŠÜ‚Ş)
+				//æ¡ä»¶åˆ†å²ONãªã‚‰GO (ã‹ã‚‰ã£ã½ã®å ´åˆå«ã‚€)
 				if _cond_result {
-					if RE_SEARCH(_cmd_orig,'^[@—](.*?)ƒXƒNƒŠƒvƒg') { //—ƒXƒNƒŠƒvƒgF‚Ù‚°‚Ù‚° -> ƒXƒNƒŠƒvƒg‚»‚Ì‚Ü‚Üo—Í
+					if RE_SEARCH(_cmd_orig,'^[@ï¼ ](.*?)ã‚¹ã‚¯ãƒªãƒ—ãƒˆ') { //ï¼ ã‚¹ã‚¯ãƒªãƒ—ãƒˆï¼šã»ã’ã»ã’ -> ã‚¹ã‚¯ãƒªãƒ—ãƒˆãã®ã¾ã¾å‡ºåŠ›
 						_script += _txt_orig
 					}
-					elseif RE_SEARCH(_cmd_orig,'^[@—](.*?)ƒƒjƒ…[ƒAƒCƒRƒ“(.*?)$') { //—ƒƒjƒ…[ƒAƒCƒRƒ“F‚Ù‚°‚Ù‚°
-						ƒƒjƒ…[ƒAƒCƒRƒ“İ’è(_txt_orig)
+					elseif RE_SEARCH(_cmd_orig,'^[@ï¼ ](.*?)ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³(.*?)$') { //ï¼ ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³ï¼šã»ã’ã»ã’
+						ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š(_txt_orig)
 					}
-					elseif RE_SEARCH(_cmd_orig,'^[@—](.*?)ƒƒjƒ…[(.*?)$') { //—ƒƒjƒ…[F‚Ù‚°‚Ù‚°
-						_cmd = RE_REPLACE(RE_GETSTR[1] + RE_GETSTR[2],'[@ \t]','')
+					elseif RE_SEARCH(_cmd_orig,'^[@ï¼ ](.*?)ãƒ¡ãƒ‹ãƒ¥ãƒ¼(.*?)$') { //ï¼ ãƒ¡ãƒ‹ãƒ¥ãƒ¼ï¼šã»ã’ã»ã’
+						_cmd = RE_REPLACE(RE_GETSTR[1] + RE_GETSTR[2],'[ã€€ \t]','')
 						_txt = _txt_orig
 						
 						if _menu_flag == 0 {
@@ -401,34 +401,34 @@ ProcessAYALilithSyntax
 							}
 							_script += '\_n'
 							if TOINT(_talk_done_side[_side]) != 0 {
-								_script += '\n[half]' //\n‚ÍŒã‚Å“ü‚é
+								_script += '\n[half]' //\nã¯å¾Œã§å…¥ã‚‹
 							}
 						}
 						
-						_menu_array = RE_SPLIT(_txt,'[|b]')
+						_menu_array = RE_SPLIT(_txt,'[|ï½œ]')
 						
-						if '”¼•ª' _in_ _cmd {
+						if 'åŠåˆ†' _in_ _cmd {
 							if _half_menu_flag <= 0 {
-								_script += ”¼•ªƒƒjƒ…[ŠJn()
+								_script += åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼é–‹å§‹()
 								if _half_menu_flag == 0 {
 									_script += '\n'
 								}
 								_half_menu_flag = 1
-								_script += ”¼•ªƒƒjƒ…[(_menu_array)
+								_script += åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼(_menu_array)
 							}
 							else {
-								if 'I—¹' _in_ _cmd {
-									_script += ”¼•ªƒƒjƒ…[I—¹()
+								if 'çµ‚äº†' _in_ _cmd {
+									_script += åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†()
 									_half_menu_flag = -1
 								}
 								else {
-									_script += ”¼•ªƒƒjƒ…[(_menu_array)
+									_script += åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼(_menu_array)
 								}
 							}
 						}
 						else {
 							if _half_menu_flag > 0 {
-								_script += ”¼•ªƒƒjƒ…[I—¹()
+								_script += åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†()
 								_half_menu_flag = 0
 							}
 							else {
@@ -436,11 +436,11 @@ ProcessAYALilithSyntax
 									_script += '\n'
 								}
 							}
-							if '‰üs‘½‚ß' _in_ _cmd || '‰üs‘½–Ú' _in_ _cmd || '‰ü‘½' _in_ _cmd {
+							if 'æ”¹è¡Œå¤šã‚' _in_ _cmd || 'æ”¹è¡Œå¤šç›®' _in_ _cmd || 'æ”¹å¤š' _in_ _cmd {
 								_script += '\n[half]'
 							}
-							_script += ƒƒjƒ…[(_menu_array)
-							if 'ƒNƒŠƒbƒN‘Ò‚¿' _in_ _cmd {
+							_script += ãƒ¡ãƒ‹ãƒ¥ãƒ¼(_menu_array)
+							if 'ã‚¯ãƒªãƒƒã‚¯å¾…ã¡' _in_ _cmd {
 								_talk_done_side = IARRAY
 								_talk_init = 0
 								_script += '\0\x'
@@ -451,10 +451,10 @@ ProcessAYALilithSyntax
 						_talk_done_side[_side] = 1
 						_menu_flag = 1
 					}
-					elseif RE_SEARCH(_cmd_orig,'^[#”@—]İ’è') { //—İ’èF‚Ù‚°‚Ù‚°
-						_txt = RE_REPLACE(_txt_orig,'[@ \t]','')
+					elseif RE_SEARCH(_cmd_orig,'^[#ï¼ƒ@ï¼ ]è¨­å®š') { //ï¼ è¨­å®šï¼šã»ã’ã»ã’
+						_txt = RE_REPLACE(_txt_orig,'[ã€€ \t]','')
 						
-						if 'ƒNƒCƒbƒN' _in_ _txt {
+						if 'ã‚¯ã‚¤ãƒƒã‚¯' _in_ _txt {
 							if _quick == 0 {
 								_quick = 1
 								_script += '\_q'
@@ -471,7 +471,7 @@ ProcessAYALilithSyntax
 							}
 						}
 						
-						if 'ó“®ƒ‚[ƒh' _in_ _txt || 'ƒpƒbƒVƒuƒ‚[ƒh' _in_ _txt {
+						if 'å—å‹•ãƒ¢ãƒ¼ãƒ‰' _in_ _txt || 'ãƒ‘ãƒƒã‚·ãƒ–ãƒ¢ãƒ¼ãƒ‰' _in_ _txt {
 							_passive_set = 1
 							if entering_passive_mode == 0 {
 								_script += '\![enter,passivemode]'
@@ -479,23 +479,23 @@ ProcessAYALilithSyntax
 							}
 						}
 						
-						if 'ƒ^ƒCƒ€ƒNƒŠ' _in_ _txt {
+						if 'ã‚¿ã‚¤ãƒ ã‚¯ãƒª' _in_ _txt {
 							_script += '\t'
 						}
 						
-						if RE_MATCH(_txt,'ƒ^ƒCƒ€ƒAƒEƒg([0-9‚O-‚X]*)[¢uF](.+?)[v£]?') {
+						if RE_MATCH(_txt,'ã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆ([0-9ï¼-ï¼™]*)[ï½¢ã€Œï¼š](.+?)[ã€ï½£]?') {
 							timeout_label = RE_GETSTR[2]
 							if RE_GETSTR[1] != '' {
 								_timeout_value = TOINT(ZEN2HAN(RE_GETSTR[1]))
 							}
 						}
-						if RE_MATCH(_txt,'ƒ`ƒFƒCƒ“[¢uF](.+?)[v£]?') {
+						if RE_MATCH(_txt,'ãƒã‚§ã‚¤ãƒ³[ï½¢ã€Œï¼š](.+?)[ã€ï½£]?') {
 							_chain_label = RE_GETSTR[1]
 						}
 					}
 					else {
 						if _half_menu_flag > 0 {
-							_script += ”¼•ªƒƒjƒ…[I—¹()
+							_script += åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†()
 							_half_menu_flag = 0
 						}
 						if _menu_flag {
@@ -510,56 +510,56 @@ ProcessAYALilithSyntax
 						_cmd = _cmd_orig
 						
 						_cmd_wait = _cmd
-						_cmd = REPLACE(_cmd,'‘Ò‚¿–³‚µ','')
-						_cmd = REPLACE(_cmd,'‘Ò‚¿‚È‚µ','')
-						_cmd = REPLACE(_cmd,'‘Ò–³','')
+						_cmd = REPLACE(_cmd,'å¾…ã¡ç„¡ã—','')
+						_cmd = REPLACE(_cmd,'å¾…ã¡ãªã—','')
+						_cmd = REPLACE(_cmd,'å¾…ç„¡','')
 						_cmd_wait = (_cmd != _cmd_wait)
 						
 						_cmd_waitzero = _cmd
-						_cmd = REPLACE(_cmd,'‘Ò‚¿ƒ[ƒ','')
-						_cmd = REPLACE(_cmd,'‘Ò‚O','')
+						_cmd = REPLACE(_cmd,'å¾…ã¡ã‚¼ãƒ­','')
+						_cmd = REPLACE(_cmd,'å¾…ï¼','')
 						_cmd_waitzero = (_cmd != _cmd_waitzero)
 
 						_cmd_morewait = _cmd
-						_cmd = REPLACE(_cmd,'‘Ò‚¿‘½‚ß','')
-						_cmd = REPLACE(_cmd,'‘Ò‚¿‘½–Ú','')
-						_cmd = REPLACE(_cmd,'‘Ò‘½','')
+						_cmd = REPLACE(_cmd,'å¾…ã¡å¤šã‚','')
+						_cmd = REPLACE(_cmd,'å¾…ã¡å¤šç›®','')
+						_cmd = REPLACE(_cmd,'å¾…å¤š','')
 						_cmd_morewait = (_cmd != _cmd_morewait)
 						
 						_cmd_line = _cmd
-						_cmd = REPLACE(_cmd,'‰üs–³‚µ','')
-						_cmd = REPLACE(_cmd,'‰üs‚È‚µ','')
-						_cmd = REPLACE(_cmd,'‰ü–³','')
+						_cmd = REPLACE(_cmd,'æ”¹è¡Œç„¡ã—','')
+						_cmd = REPLACE(_cmd,'æ”¹è¡Œãªã—','')
+						_cmd = REPLACE(_cmd,'æ”¹ç„¡','')
 						_cmd_line = (_cmd != _cmd_line)
 						
 						_cmd_moreline = _cmd
-						_cmd = REPLACE(_cmd,'‰üs‘½‚ß','')
-						_cmd = REPLACE(_cmd,'‰üs‘½–Ú','')
-						_cmd = REPLACE(_cmd,'‰ü‘½','')
+						_cmd = REPLACE(_cmd,'æ”¹è¡Œå¤šã‚','')
+						_cmd = REPLACE(_cmd,'æ”¹è¡Œå¤šç›®','')
+						_cmd = REPLACE(_cmd,'æ”¹å¤š','')
 						_cmd_moreline = (_cmd != _cmd_moreline)
 						
 						_cmd_click = _cmd
-						_cmd = REPLACE(_cmd,'ƒNƒŠƒbƒN‘Ò‚¿','')
+						_cmd = REPLACE(_cmd,'ã‚¯ãƒªãƒƒã‚¯å¾…ã¡','')
 						_cmd_click = (_cmd != _cmd_click)
 						
 						_cmd_before = _cmd
-						_cmd = REPLACE(_cmd,'‰üs‘O','')
+						_cmd = REPLACE(_cmd,'æ”¹è¡Œå‰','')
 						_cmd_before = (_cmd != _cmd_before)
 						
 						_cmd_double = _cmd
-						_cmd = REPLACE(_cmd,'“ñl','')
+						_cmd = REPLACE(_cmd,'äºŒäºº','')
 						_cmd_double = (_cmd != _cmd_double)
 						
 						_cmd_sync = _cmd
-						_cmd = REPLACE(_cmd,'“¯','')
+						_cmd = REPLACE(_cmd,'åŒæ™‚','')
 						_cmd_sync = (_cmd != _cmd_sync)
 						
 						_cmd_font_big = _cmd
-						_cmd = REPLACE(_cmd,'ƒtƒHƒ“ƒg‘å','')
+						_cmd = REPLACE(_cmd,'ãƒ•ã‚©ãƒ³ãƒˆå¤§','')
 						_cmd_font_big = (_cmd != _cmd_font_big)
 						
 						_cmd_font_small = _cmd
-						_cmd = REPLACE(_cmd,'ƒtƒHƒ“ƒg¬','')
+						_cmd = REPLACE(_cmd,'ãƒ•ã‚©ãƒ³ãƒˆå°','')
 						_cmd_font_small = (_cmd != _cmd_font_small)
 						
 						_side_change = ''
@@ -578,15 +578,15 @@ ProcessAYALilithSyntax
 								if _cmd_waitzero {
 									; //NOOP
 								}
-								elseif _cmd_wait { //‘Ò‚¿–³‚µ
+								elseif _cmd_wait { //å¾…ã¡ç„¡ã—
 									_side_wait += "\w3"
 									_side_wait_short += "\w2"
 								}
-								elseif _cmd_morewait { //‘Ò‚¿‘½‚ß
+								elseif _cmd_morewait { //å¾…ã¡å¤šã‚
 									_side_wait += "\w9\w9\w9\w9"
 									_side_wait_short += "\w9\w9"
 								}
-								else { //‘Ò‚¿•’Ê
+								else { //å¾…ã¡æ™®é€š
 									_side_wait += "\w9\w9"
 									_side_wait_short += "\w9"
 								}
@@ -631,7 +631,7 @@ ProcessAYALilithSyntax
 							}
 
 							if _pattern_found {
-								//NOOP - ƒ‹[ƒv“àÀsÏ‚İ
+								//NOOP - ãƒ«ãƒ¼ãƒ—å†…å®Ÿè¡Œæ¸ˆã¿
 							}
 							else {
 								break
@@ -793,7 +793,7 @@ ProcessAYALilithSyntax
 					_script += "\w9"
 				}
 				if _kagikakko_flag {
-					if RE_SEARCH(_txt,'^(.+?)[v£]$') {
+					if RE_SEARCH(_txt,'^(.+?)[ã€ï½£]$') {
 						_txt = RE_GETSTR[1]
 						_kagikakko_flag = 0
 					}
@@ -819,7 +819,7 @@ ProcessAYALilithSyntax
 	if _timeout_value {
 		_script = "\![set,balloontimeout,%(_timeout_value)]\![set,choicetimeout,%(_timeout_value)]" + _script
 	}
-	//‚±‚ê‚ª•K‚¸ÅŒã
+	//ã“ã‚ŒãŒå¿…ãšæœ€å¾Œ
 	if _init_script != '' {
 		_script = _init_script + _script
 	}
@@ -829,18 +829,18 @@ ProcessAYALilithSyntax
 	_script
 }
 
-//---- ƒT[ƒtƒBƒX’è‹` --------------------------------------------------------------
+//---- ã‚µãƒ¼ãƒ•ã‚£ã‚¹å®šç¾© --------------------------------------------------------------
 ProcessAYALilithSurfaceDef
 {
 	_spat = _argv[0]
 	_side = _argv[1]
 	
-	_spat_a = RE_SPLIT(_spat,'[.D,Cb‚‚ƒo]',3)
+	_spat_a = RE_SPLIT(_spat,'[.ï¼,ï¼Œbï½‚ãƒ]',3)
 	_spat_s = RE_GETSTR()
 	
 	_side_change = ''
 	
-	if 'Á' _in_ _spat_a[0] {
+	if 'æ¶ˆ' _in_ _spat_a[0] {
 		_side_change += "\s[-1]"
 	}
 	elseif _spat_a[0] != '' {
@@ -856,8 +856,8 @@ ProcessAYALilithSurfaceDef
 	
 	for _k = 1 ; _k < 3 ; _k++ {
 		if _spat_a[_k] != '' {
-			if RE_MATCH(_spat_s[_k-1],'[b‚‚ƒo]') {
-				if 'Á' _in_ _spat_a[_k] {
+			if RE_MATCH(_spat_s[_k-1],'[bï½‚ãƒ]') {
+				if 'æ¶ˆ' _in_ _spat_a[_k] {
 					_side_change += "\b[-1]"
 				}
 				elseif _spat_a[_k] != '' {
@@ -875,26 +875,26 @@ ProcessAYALilithSurfaceDef
 	_side_change
 }
 
-//---- ğŒ•ªŠò --------------------------------------------------------------
+//---- æ¡ä»¶åˆ†å² --------------------------------------------------------------
 ProcessAYALilithCondBranch
 {
 	_t = _argv[0]
-	_t = RE_REPLACE(_t,'[yz]','')
+	_t = RE_REPLACE(_t,'[ã€ã€‘]','')
 	
 	if STRLEN(_t) == 0 {
 		1
 		return
 	}
 	
-	_t = ReplaceAbbrevSyntax(_t,'[R‚q]','reference')
-	_t = ReplaceAbbrevSyntax(_t,'[A‚`]','_argv')
+	_t = ReplaceAbbrevSyntax(_t,'[Rï¼²]','reference')
+	_t = ReplaceAbbrevSyntax(_t,'[Aï¼¡]','_argv')
 
 	TOINT(EVAL(_t)) != 0
 }
 
 ReplaceAbbrevSyntax
 {
-	_ta = RE_SPLIT(_argv[0],_argv[1] + '[0-9‚O-‚X]+')
+	_ta = RE_SPLIT(_argv[0],_argv[1] + '[0-9ï¼-ï¼™]+')
 	_tr = RE_GETSTR()
 	
 	_n = ARRAYSIZE(_ta)
@@ -914,16 +914,16 @@ ReplaceAbbrevSyntax
 	_t
 }
 
-//---- ƒeƒXƒg—pƒCƒxƒ“ƒg --------------------------------------------------------------
+//---- ãƒ†ã‚¹ãƒˆç”¨ã‚¤ãƒ™ãƒ³ãƒˆ --------------------------------------------------------------
 OnTextDrop
 {
 	REPLACE(reference.raw[0],C_BYTE1,C_CRLF)
 }
 
-//---- ƒƒjƒ…[Œn --------------------------------------------------------------
+//---- ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç³» --------------------------------------------------------------
 
-//ƒGƒXƒP[ƒv
-ƒGƒXƒP[ƒv
+//ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
+ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
 {
 	_r = _argv[0]
 	if RE_SEARCH(_r,'["\[\]]') {
@@ -934,7 +934,7 @@ OnTextDrop
 	}
 }
 
-HTMLƒGƒXƒP[ƒv
+HTMLã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
 {
 	_r = _argv[0]
 	_r = REPLACE(_r,'&','&amp;')
@@ -944,10 +944,10 @@ HTMLƒGƒXƒP[ƒv
 	_r
 }
 
-//ƒAƒCƒRƒ“İ’è
-ƒƒjƒ…[ƒAƒCƒRƒ“İ’è
+//ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š
+ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³è¨­å®š
 {
- 	if '•W€' _in_ _argv[0] {
+ 	if 'æ¨™æº–' _in_ _argv[0] {
  		menu_icon_head = ''
  	}
  	else {
@@ -955,7 +955,7 @@ HTMLƒGƒXƒP[ƒv
 	}
 }
 
-ƒƒjƒ…[ƒAƒCƒRƒ“
+ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³
 {
 	if STRLEN(menu_icon_head) {
 		"\_b[%(menu_icon_head),inline]"
@@ -965,36 +965,36 @@ HTMLƒGƒXƒP[ƒv
 	}
 }
 
-//’Êíƒƒjƒ…[
-ƒƒjƒ…[
+//é€šå¸¸ãƒ¡ãƒ‹ãƒ¥ãƒ¼
+ãƒ¡ãƒ‹ãƒ¥ãƒ¼
 {
-	ƒƒjƒ…[ƒAƒCƒRƒ“() + '\q['
+	ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³() + '\q['
 	--
-	ƒGƒXƒP[ƒv( SHIORI3FW.MakeJustText(_argv[0],46) )
+	ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—( SHIORI3FW.MakeJustText(_argv[0],46) )
 	--
 	_n = ARRAYSIZE(_argv)
 	_s = ''
 	for _i = 1 ; _i < _n ; _i++ {
-		_s += ',' + ƒGƒXƒP[ƒv(_argv[_i])
+		_s += ',' + ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—(_argv[_i])
 	}
 	_s
 	--
 	']'
 }
 
-//”¼•ªƒƒjƒ…[
-”¼•ªƒƒjƒ…[ŠJn
+//åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼
+åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼é–‹å§‹
 {
 	half_menu_counter = 0
 }
-”¼•ªƒƒjƒ…[‰Šú‰»
+åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼åˆæœŸåŒ–
 {
 	half_menu_counter = 0
 }
 
-”¼•ªƒƒjƒ…[I—¹
+åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼çµ‚äº†
 {
-	if ”¼•ªƒƒjƒ…[–³Œø {
+	if åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç„¡åŠ¹ {
 		''
 		return
 	}
@@ -1002,10 +1002,10 @@ HTMLƒGƒXƒP[ƒv
 		'\n'
 	}
 }
-”¼•ªƒƒjƒ…[
+åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼
 {
-	if ”¼•ªƒƒjƒ…[–³Œø {
-		ƒƒjƒ…[(_argv) + '\n'
+	if åŠåˆ†ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç„¡åŠ¹ {
+		ãƒ¡ãƒ‹ãƒ¥ãƒ¼(_argv) + '\n'
 		return
 	}
 	
@@ -1015,14 +1015,14 @@ HTMLƒGƒXƒP[ƒv
 		}
 	}
 	--
-	ƒƒjƒ…[ƒAƒCƒRƒ“() + '\q['
+	ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³() + '\q['
 	--
-	ƒGƒXƒP[ƒv( SHIORI3FW.MakeJustText(_argv[0],21) )
+	ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—( SHIORI3FW.MakeJustText(_argv[0],21) )
 	--
 	_n = ARRAYSIZE(_argv)
 	_s = ''
 	for _i = 1 ; _i < _n ; _i++ {
-		_s += ',' + ƒGƒXƒP[ƒv(_argv[_i])
+		_s += ',' + ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—(_argv[_i])
 	}
 	_s
 	--
@@ -1034,11 +1034,11 @@ HTMLƒGƒXƒP[ƒv
 	half_menu_counter++
 }
 
-//---- G—pŒn --------------------------------------------------------------
+//---- é›‘ç”¨ç³» --------------------------------------------------------------
 
 AYLex_DEFAULT_SURFACE_Func
 {
-	_dsname = '‚ ‚â‚è‚è‚·EXŠg’£•W€•\î'
+	_dsname = 'ã‚ã‚„ã‚Šã‚Šã™EXæ‹¡å¼µæ¨™æº–è¡¨æƒ…'
 	if ISFUNC(_dsname) {
 		TOINT(EVAL("%(_dsname)(%(_argv[0]))"))
 		return
@@ -1051,7 +1051,7 @@ AYLex_Get_Side_Script
 	_side = _argv[0]
 	
 	if ( AYLex_SakuraScript_Side_Translator ) {
-		EVAL('‚ ‚â‚è‚è‚·EXƒXƒR[ƒvƒgƒ‰ƒ“ƒXƒŒ[ƒ^(_side)')
+		EVAL('ã‚ã‚„ã‚Šã‚Šã™EXã‚¹ã‚³ãƒ¼ãƒ—ãƒˆãƒ©ãƒ³ã‚¹ãƒ¬ãƒ¼ã‚¿(_side)')
 		return
 	}
 	

@@ -1,13 +1,13 @@
-charset,Shift_JIS
+charset,UTF-8
 
-name,’Áç•{‚Ì•s‰Âv‹c‚È“úí
+name,é®å®ˆåºœã®ä¸å¯æ€è­°ãªæ—¥å¸¸
 type,ghost
 craftman,Team "Debuggable Fleet"
-craftmanw,å³‰i‘½‘¢‘DŠ
+craftmanw,èŸ²æ°¸å¤šé€ èˆ¹æ‰€
 craftmanurl,http://navy.shillest.net/
 
-sakura.name,”é‘ŠÍ
-kero.name,–ù‰õ‚ÈŠÍ–º‚½‚¿
+sakura.name,ç§˜æ›¸è‰¦
+kero.name,æ„‰å¿«ãªè‰¦å¨˜ãŸã¡
 
 sstp.allowunspecifiedsend,1
 
