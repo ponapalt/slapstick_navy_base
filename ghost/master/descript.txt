@@ -1,0 +1,21 @@
+charset,Shift_JIS
+
+name,’Áç•{‚Ì•s‰Âv‹c‚È“úí
+type,ghost
+craftman,Team "Debuggable Fleet"
+craftmanw,å³‰i‘½‘¢‘DŠ
+craftmanurl,http://navy.shillest.net/
+
+sakura.name,”é‘ŠÍ
+kero.name,–ù‰õ‚ÈŠÍ–º‚½‚¿
+
+sstp.allowunspecifiedsend,1
+
+icon,icon.ico
+
+shiori,yaya.dll
+
+ballon,slapstick_dock
+
+homeurl,http://ms.shillest.net/ghost/slapstick_navy_base/
+

@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+<HEAD>
+<META name="GENERATOR" content="IBM WebSphere Homepage Builder Version 6.0.3.0 for Windows">
+<META http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<META http-equiv="Content-Style-Type" content="text/css">
+<TITLE>effect.dll</TITLE>
+</HEAD>
+<BODY bgcolor="#ffffff" alink="#ff00ff">
+<P><B>effect.dll<BR>
+Version 1.0</B></P>
+<HR align="LEFT">
+<P><B><FONT color="#0000ff" size="-2">▼</FONT> はじめに</B></P>
+<P>「effect.dll」をダウンロードして下さいまして有難うございます。</P>
+<P>「effect.dll」は、デスクトップ全体に効果を与える機能を提供するライブラリです。</P>
+<HR align="LEFT">
+<P><B><FONT color="#0000ff" size="-2">▼</FONT> 導入方法</B></P>
+<P>「effect.dll」にアクセスするクラスを提供しています。</P>
+<P>１）プログラムに「effect.hpp」をインクルードします。</P>
+<P><FONT color="#0000ff">#include "effect.hpp"</FONT></P>
+<P>２）クラスの宣言</P>
+<P><FONT color="#0000ff">effect* myEffect;</FONT></P>
+<P>３）クラスの構築</P>
+<P><FONT color="#0000ff">myEffect = new effect(myPath, "effect.dll");</FONT></P>
+<P>４）クラスの解放</P>
+<P><FONT color="#0000ff">delete myEffect;</FONT></P>
+<P>クラスメンバ関数につきましては、「effect.hpp」の内容を参照してください。</P>
+<HR align="LEFT">
+<P><B><FONT color="#0000ff" size="-2">▼</FONT> プラグインについて</B></P>
+<P>「effect.dll」は、同じ階層にある DLL ファイルを、プラグインとして認識します。「effect.dll」とプラグインとのインターフェースは次のようになっています。</P>
+<P><B>１）まず、プラグインのロード時に次の関数が実行されます。</B></P>
+<TABLE width="100%" border="0" cellspacing="2" cellpadding="2">
+<TBODY>
+<TR>
+<TD width="100%" bgcolor="#cccccc">
+<P><font color="#006600">extern &quot;C&quot; __declspec(dllexport) BOOL __cdecl _load(HGLOBAL param, long param_num);</FONT></P>
+</TD>
+</TR>
+</TBODY>
+</TABLE>
+<P>_load() の第１引数に、long 配列のメモリ内容が渡されます。param_num の値は、配列の要素数です。</P>
+<P>関数内で必ず param を解放して下さい。</P>
+<P>実装例：<BR>
+<TABLE width="100%" border="0" cellspacing="2" cellpadding="2">
+<TBODY>
+<TR>
+<TD width="100%" bgcolor="#cccccc">
+<P><font color="#006600">long* myParam;<BR>
+extern &quot;C&quot; __declspec(dllexport) BOOL __cdecl _load(HGLOBAL param, long param_num) {<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;myParam = new long[param_num];<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;memcpy(myParam, (long*)param, sizeof(long) * param_num);<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;GlobalFree(param); // 解放<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;return TRUE;<BR>
+}</FONT></P>
+</TD>
+</TR>
+</TBODY>
+</TABLE>
+</P>
+<P><B>２）次に、以下の関数が繰り返し実行されます。</B></P>
+<TABLE width="100%" border="0" cellspacing="2" cellpadding="2">
+<TBODY>
+<TR>
+<TD width="100%" bgcolor="#cccccc">
+<P><font color="#006600">extern &quot;C&quot; __declspec(dllexport) BOOL __cdecl _run(RECT desktop_rect, HDC desktop_dc, HDC bitmap_dc);<BR>
+extern &quot;C&quot; __declspec(dllexport) long __cdecl _frametime();</FONT></P>
+</TD>
+</TR>
+</TBODY>
+</TABLE>
+<P>desktop_rect には、デスクトップの大きさが渡されます。<BR>
+desktop_dc は、デスクトップの DC です。<BR>
+bitmap_dc は、_load() の時点で「effect.dll」側で保持されたデスクトップイメージの DC です。</P>
+<P>「effect.dll」は、_run() の戻り値が FALSE になるまで、_run() を _frametime() 時間の間隔で繰り返し実行します。</P>
+<P>_frametime() の戻り値の単位は、ミリ秒です。</P>
+<P><B>３）プラグインのアンロード時に次の関数が実行されます。</B></P>
+<TABLE width="100%" border="0" cellspacing="2" cellpadding="2">
+<TBODY>
+<TR>
+<TD width="100%" bgcolor="#cccccc">
+<P><font color="#006600">extern &quot;C&quot; __declspec(dllexport) BOOL __cdecl _unload();</FONT></P>
+</TD>
+</TR>
+</TBODY>
+</TABLE>
+<P>_load() で FALSE を返した場合は、本関数は実行されません。</P>
+<HR align="LEFT">
+<P><B><FONT color="#0000ff" size="-2">▼</FONT> 問い合わせ先</B></P>
+<P>ご質問、ご要望等ありましたら、<BR>
+<FONT color="#0000ff">satis@msd.biglobe.ne.jp</FONT><BR>
+まで、メールをお願いします。</P>
+<P>サポートページを開設しております。<BR>
+「SatisFactory」<BR>
+<FONT color="#0000ff">http://www5d.biglobe.ne.jp/~satis/</FONT></P>
+<HR align="LEFT">
+<P><B><FONT color="#0000ff" size="-2">▼</FONT> 特記事項</B></P>
+<P>１）「effect.dll」はフリーソフトウェアです。個人・商用を問わず、「effect.dll」を<B>「effect.dll 使用ソフト」に同梱して配布する</B>ことに制限はありません。許可をとる必要もありません。</P>
+<!--
+<P>例外として、伺か関連の制作物（ベースウェア、SHIORI、SAORI 含む）への組み込みは禁じます。</P>
+-->
+<P>２）一次配布の内容物に含まれているプラグインについても、（１）と同じです。</P>
+<P>３）<B>「effect.dll」単体あるいは一次配布の内容物のみ</B>を、他のネットワーク等へ転載、雑誌等へ収録・配布する場合には、必ず事前に連絡ください。</P>
+<P>４）「effect.dll」使用によって生じた損害等については、作者は何も補償する義務を負わないこととさせていただきます。</P>
+<A name="history"></A>
+<HR align="LEFT">
+<P><B><FONT color="#ff0000" size="-2">▼</FONT> 履歴</B></P>
+<HR align="LEFT">
+<P><FONT color="#0000ff" size="-2">▼</FONT> 1.0 - 2007/05/22</P>
+<HR align="LEFT">
+<P><FONT size="-2">Copyright (C) SatisKia</FONT></P>
+</BODY>
+</HTML>

@@ -1,0 +1,7 @@
+charset,Shift_JIS
+type,ghost
+name,’Áç•{‚Ì•s‰Âv‹c‚È“úí
+directory,slapstick_navy_base
+
+balloon.directory,slapstick_dock
+balloon.source.directory,slapstick_dock

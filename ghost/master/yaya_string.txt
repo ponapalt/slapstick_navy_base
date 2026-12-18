@@ -1,0 +1,259 @@
+//******************************************************************************
+// Operation NavyBase
+// Resource Strings
+//******************************************************************************
+
+//------------------------------------------------------------------------------
+//ユーザー名
+//------------------------------------------------------------------------------
+On_username
+{
+	username
+}
+
+//------------------------------------------------------------------------------
+//ネットワーク更新の基準位置となるURL
+//必ずここは変えてね！更新しないならまるごと削除。
+//------------------------------------------------------------------------------
+On_homeurl
+{
+	"http://ms.shillest.net/ghost/slapstick_navy_base/"
+}
+
+//------------------------------------------------------------------------------
+//ポータルサイトのボタンキャプション
+//------------------------------------------------------------------------------
+On_portalrootbutton.caption
+{
+	"公式"
+}
+
+//------------------------------------------------------------------------------
+//ポータルサイトのリスト
+//------------------------------------------------------------------------------
+ポータルサイト
+{
+	<<"
+	ゲーム「艦隊これくしょん」       | http://www.dmm.com/netgame/feature/kancolle.html
+	↑公式twitter                    | https://twitter.com/KanColle_STAFF
+	アニメ「艦隊これくしょん」       | http://kancolle-anime.jp/
+	↑公式twitter                    | https://twitter.com/anime_KanColle
+	">>
+}
+
+//------------------------------------------------------------------------------
+//本体側おすすめサイトのボタンキャプション
+//------------------------------------------------------------------------------
+On_recommendrootbutton.caption
+{
+	"開発チーム"
+}
+
+//------------------------------------------------------------------------------
+//本体側おすすめサイトのリスト
+//------------------------------------------------------------------------------
+おすすめ0
+{
+	<<"
+	---開発チーム---
+	とがな           | https://twitter.com/z_aoino
+	ぽな@ばぐとら    | http://ssp.shillest.net/
+	水無月藍         | http://ryouran.mallotus-villosus.net/
+	---シェル---
+	FA-X             | http://emily.nanika.jp/
+	mkbt             | http://wei.xxxxxxxx.jp/
+	あるも           | http://deepaquarium.web.fc2.com/
+	蟻の住む木       | http://seizonkakuninbasyo.web.fc2.com/
+	犬死朗           | http://typehoon.kusakage.com/
+	もず（藻屑）     | http://ukgk6.web.fc2.com/
+	藤堂雷           | http://hizyoushiki.web.fc2.com/
+	帽子屋           | http://mad-hatter.silk.to/
+	竜子             | http://rking.x0.com/
+	---建造中---
+	スキヨ           | https://twitter.com/sukiyo01
+	大槻(TH)         | https://twitter.com/th4643
+	奈良坂某         | http://narazaka.net/
+	葉沼             | http://saihate.net/
+	">>
+}
+
+//------------------------------------------------------------------------------
+//kero側おすすめサイトのボタンキャプション
+//------------------------------------------------------------------------------
+On_kero.recommendbuttoncaption
+{
+	"艦娘メモ"
+}
+
+//------------------------------------------------------------------------------
+//kero側おすすめサイトのリスト
+//------------------------------------------------------------------------------
+おすすめ1
+{
+	<<"
+	攻略wiki            | http://wikiwiki.jp/kancolle/
+	pixiv/艦これ        | http://www.pixiv.net/search.php?s_mode=s_tag_full&word=%E8%89%A6%E3%81%93%E3%82%8C
+	ニコニコ静画/艦これ | http://seiga.nicovideo.jp/tag/%E8%89%A6%E3%81%93%E3%82%8C
+	">>
+}
+
+//------------------------------------------------------------------------------
+//ネットワーク更新ボタンのキャプション
+//------------------------------------------------------------------------------
+On_updatebutton.caption
+{
+	"司令部と通信(更新)"
+}
+
+//------------------------------------------------------------------------------
+//readmeボタンのキャプション
+//------------------------------------------------------------------------------
+On_readmebutton.caption
+{
+	"このゴーストについて"
+}
+
+//------------------------------------------------------------------------------
+//消滅指示ボタンのキャプション
+//------------------------------------------------------------------------------
+On_vanishbutton.caption
+{
+	"轟　沈"
+}
+
+On_vanishbutton.visible
+{
+	"0"
+}
+
+On_balloonrootbutton.visible
+{
+	"0"
+}
+
+
+On_menu.background.bitmap.filename {
+	_type = fs_nametable_type[CharToFSID(ポップアップキャラID)]
+	
+	if _type == '戦艦' || _type == '無敵戦艦' {
+		'menu/background_bb.png'
+	}
+	elseif _type == '軽空母' {
+		'menu/background_lac.png'
+	}
+	elseif _type == '正規空母' {
+		'menu/background_cv.png'
+	}
+	elseif _type == '駆逐艦' {
+		'menu/background_dd.png'
+	}
+	elseif _type == '潜水艦' {
+		'menu/background_ss.png'
+	}
+	elseif _type == '軽巡洋艦' {
+		'menu/background_cl.png'
+	}
+	elseif _type == '重巡洋艦' {
+		'menu/background_ca.png'
+	}
+	elseif _type == 'ヘリコプター搭載護衛艦' {
+		'menu/background_ddh.png'
+	}
+	elseif _type == '水上機母艦' {
+		'menu/background_cs.png'
+	}
+	elseif _type == '航空戦艦' {
+		'menu/background_ab.png'
+	}
+	elseif _type == '航空巡洋艦' {
+		'menu/background_ac.png'
+	}
+	elseif _type == '重雷装巡洋艦' {
+		'menu/background_ct.png'
+	}
+	elseif _type == '学園艦' {
+		'menu/background_sc.png'
+	}
+	elseif _type == '防護巡洋艦' {
+		'menu/background_cp.png'
+	}
+	elseif _type == 'ミサイル護衛艦' {
+		'menu/background_ddg.png'
+	}
+	elseif _type == '砲艦' {
+		'menu/background_gb.png'
+	}
+	else {
+		//ダミーでなにか返さないと起動時チェックで無効になる
+		'menu/background_dd.png'
+	}
+}
+On_menu.background.alignment {
+	'leftbottom'
+}
+
+On_menu.foreground.bitmap.filename {
+	'menu/foreground.png'
+}
+On_menu.foreground.alignment {
+	'leftbottom'
+}
+
+On_menu.sidebar.bitmap.filename {
+	'menu/sidebar_' + STRFORM('$05d',fs_nametable_surface[CharToFSID(ポップアップキャラID)]) + '.png'
+}
+
+On_menu.sidebar.alignment {
+	'bottom'
+}
+
+On_sakura.popupmenu.visible
+{
+	ポップアップキャラID = 0
+	1
+}
+On_kero.popupmenu.visible
+{
+	ポップアップキャラID = 1
+	1
+}
+On_char2.popupmenu.visible
+{
+	ポップアップキャラID = 2
+	1
+}
+On_char3.popupmenu.visible
+{
+	ポップアップキャラID = 3
+	1
+}
+On_char4.popupmenu.visible
+{
+	ポップアップキャラID = 4
+	1
+}
+On_char5.popupmenu.visible
+{
+	ポップアップキャラID = 5
+	1
+}
+On_char6.popupmenu.visible
+{
+	ポップアップキャラID = 6
+	1
+}
+On_char7.popupmenu.visible
+{
+	ポップアップキャラID = 7
+	1
+}
+On_char8.popupmenu.visible
+{
+	ポップアップキャラID = 8
+	1
+}
+On_char9.popupmenu.visible
+{
+	ポップアップキャラID = 9
+	1
+}

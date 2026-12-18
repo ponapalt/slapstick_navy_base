@@ -1,0 +1,1204 @@
+//******************************************************************************
+// Operation NavyBase
+// Menu Core
+// [COMPLETED]
+//******************************************************************************
+
+MenuHeader
+{
+	"\_b[image/menu_header_%(_argv[0]).png,--option=background,--option=fixed]\_l[0,14]"
+}
+
+//------------------------------------------------------------------------------
+//メインメニュー展開
+//------------------------------------------------------------------------------
+MenuTalk
+{
+	_n = 名前漢字遅延評価()
+	if _n == '島風' {
+		'おうっ！？'
+		return
+	}
+	
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"よし、メニューだ。"
+		}
+		when 'わ' {
+			"はい、メニューね。"
+		}
+		when 'です' {
+			"はい、メニューです。"
+		}
+		when 'よ' {
+			"はい、メニューよ。"
+		}
+		when 'デース' {
+			"ハーイ、メニューデース！"
+		}
+		when 'や' {
+			"ほい、メニューやで。"
+		}
+		when 'だよ' {
+			"はい、メニューだよ。"
+		}
+		when 'なのです' {
+			"はい、メニューなのです。"
+		}
+		when 'じゃ' {
+			"うむ、メニューじゃ。"
+		}
+		when 'でち' {
+			"はい、メニューでち。"
+		}
+	}
+}
+
+OpenMenu
+{
+	艦娘スコープ固定無効()
+	
+	_text = スコープ変換調整("メニュー冒頭%(_scope)",reference[0])
+	_headstr = ''
+	
+	if _argv[0] == 'スコープ無効' {
+		_headstr = "５：%(MenuHeader('main'))％（MenuTalk()）"
+	}
+	else {
+		_headstr = "秘書艦５：%(MenuHeader('main'))％（MenuTalk()）"
+	}
+	
+	//メニューに表示される、途中と最後の空行はわざと入れています。
+	<<"
+	%(_headstr)
+	＠半分メニュー：なにか話して｜Menu_AITALK
+	＠半分メニュー【STRLEN(SHIORI3FW.LastAITalk) > 0】：さっきの話は？｜Menu_LASTTALK
+	＠半分メニュー終了：
+	＠半分メニュー：任務数取器｜Menu_COUNTER
+	＠半分メニュー：改修工廠｜Menu_IMPROVE
+	＠半分メニュー：しゃべり頻度を変えて｜Menu_TALKINTERVAL
+	＠半分メニュー：名前を覚えて｜Menu_TELLNAME
+	＠半分メニュー：その他設定｜Menu_CONFIG
+	＠改行多めメニュー：なんでもない｜Menu_CANCEL
+	">>
+}
+
+//******************************************************************************
+//各項目の処理内容
+//******************************************************************************
+
+//---- 何か話して
+Menu_AITALK
+{
+	//---- 明示的にAIトーク開始を指示
+	"\C\![raise,OnAITalk]"
+}
+
+//---- さっきの話は
+Menu_LASTTALK
+{
+	//前のトークになにかある(＝文字列の長さが0ではない）時はそれを喋る
+	if ( STRLEN(SHIORI3FW.LastAITalk) > 0 ) {
+		SHIORI3FW.LastAITalk
+	}
+}
+
+//---- 名前覚えて ----------------------------------------------------------
+
+Menu_TELLNAME
+{
+	<<"
+	鳳翔５：%(MenuHeader('name'))はい、お名前をお伺いします。
+	：今は「（ユーザ）」とお呼びしています。
+	＠改行多めメニュー：呼び方を変えてほしい|Menu_TELLNAME2
+	＠メニュー：「提督」と読んで|Menu_TELLNAME_INIT
+	＠改行多めメニュー：戻る|OpenMenu
+	＠メニュー：閉じる|Menu_CloseNoTalk
+	">>
+}
+
+Menu_TELLNAME_INIT
+{
+	username = 名前入力初期()
+	
+	<<"
+	鳳翔５：%(MenuHeader('name'))はい、「（ユーザ）」とお呼びしますね。
+	＠改行多めメニュー：戻る|OpenMenu
+	＠メニュー：閉じる|Menu_CloseNoTalk
+	">>
+}
+
+Menu_TELLNAME2
+{
+	名前入力起動('メニュー')
+}
+
+//「メニュー」の部分を変えれば、他の反応にできます。
+//たとえば初回起動時に名前を聞きたい場合は、初回起動反応に「名前入力起動('初回')」と書いてみるとか。
+
+名前入力開くメニュー
+{
+	<<"
+	＠スクリプト：\0%(MenuHeader('name'))
+	鳳翔０エラー娘０：提督の名前を決めてください。
+	：（１２文字以内）
+	鳳翔２：……それは、「あっち」の話でしょ。
+	鳳翔５：１２文字以上でも大丈夫です。
+	エラー娘５：あとから変更はできないので、慎重に入力してくださいね。
+	鳳翔７：変更できます！違和感とかは別として！
+	＠改行多めメニュー：戻る|Menu_InputReturn
+	＠メニュー：閉じる|Menu_InputClose
+	">>
+}
+
+名前入力空欄メニュー
+{
+	if 名前入力空欄カウント <= 1 {
+		<<"
+		鳳翔３：%(MenuHeader('name'))あの、きちんと教えていただかないと、困ります…。
+		＠改行多めメニュー：戻る|Menu_InputReturn
+		＠メニュー：閉じる|Menu_InputClose
+		">>
+	}
+	else {
+		<<"
+		鳳翔４：%(MenuHeader('name'))そろそろ教えていただけませんか…。
+		エラー娘５：あんまりしつこいと、エラー出しますよ。
+		鳳翔：それもまずいかと…
+		＠改行多めメニュー：戻る|Menu_InputReturn
+		＠メニュー：閉じる|Menu_InputClose
+		">>
+	}
+}
+
+名前入力敬称メニュー
+{
+	<<"
+	鳳翔３：%(MenuHeader('name'))すいませんが、敬称はなしでお願いしますね。
+	：もう一度お願いします。
+	＠改行多めメニュー：戻る|Menu_InputReturn
+	＠メニュー：閉じる|Menu_InputClose
+	">>
+}
+
+Menu_InputReturn
+{
+	_scr = Menu_TELLNAME()
+	_scr = REPLACE(_scr,'：','：' + 名前入力閉じる(),1)
+	_scr
+}
+Menu_InputClose
+{
+	名前入力閉じる()
+}
+
+名前入力終了メニュー
+{
+	<<"
+	鳳翔５：%(MenuHeader('name'))はい、それでは、（ユーザー）とお呼びしますね。
+	エラー娘５：（ユーザー）を、「重雷装巡洋艦」や「航空戦艦」に改造することもできます。試してみてね！
+	鳳翔７：改造できませんから！
+	＠スクリプト：\n[half]
+	＠半分メニュー：戻る|OpenMenu
+	＠半分メニュー：閉じる|Menu_CloseNoTalk
+	">>
+}
+
+//---- キャンセル ----------------------------------------------------------
+MenuCancelTalk
+{
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"キャンセルしたぞ。"
+		}
+		when 'わ' {
+			"キャンセルしたわ。"
+		}
+		when 'です' {
+			"キャンセルしました。"
+		}
+		when 'よ' {
+			"キャンセルしたよ。"
+		}
+		when 'デース' {
+			"MenuをCancelしたネ。"
+		}
+		when 'や' {
+			"キャンセルしたで。"
+		}
+		when 'だよ' {
+			"キャンセルしたよ。"
+		}
+		when 'なのです' {
+			"キャンセルなのです。"
+		}
+		when 'じゃ' {
+			"キャンセルじゃ。"
+		}
+		when 'でち' {
+			"キャンセルでち。"
+		}
+	}
+}
+Menu_CANCEL
+{
+	<<"
+	秘書艦６：％（MenuCancelTalk()）
+	">>
+}
+
+//---- トーク頻度 ----------------------------------------------------------
+TalkIntervalTalk
+{
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"どのくらい喋ればいいのだ？"
+		}
+		when 'わ' {
+			"どの程度喋っていてもいいかを教えてちょうだい。"
+		}
+		when 'です' {
+			"どの程度喋って良いかを教えてください。"
+		}
+		when 'よ' {
+			"どのくらい喋っていいのか教えてよ。"
+		}
+		when 'デース' {
+			"どのくらい喋っていいのか教えてほしいデース。"
+		}
+		when 'や' {
+			"どのぐらい喋ってええんか教えてや。"
+		}
+		when 'だよ' {
+			"どのくらい喋っていいのか教えてほしいんだ。"
+		}
+		when 'なのです' {
+			"どのくらい喋っていいのか教えてほしいのです。。"
+		}
+		when 'じゃ' {
+			"どのくらい喋っても問題ないのか教えるのじゃ。"
+		}
+		when 'でち' {
+			"どのくらい喋っていいか教えてほしいでち。"
+		}
+	}
+}
+Menu_TALKINTERVAL
+{
+	<<"
+	秘書艦５：%(MenuHeader('freq'))％（TalkIntervalTalk()）
+	＠メニュー：うるさいくらい｜Menu_TALKMAX
+	＠メニュー：ふつう｜Menu_TALKNORMAL
+	＠メニュー：静か｜Menu_TALKPOOR
+	＠メニュー：黙ってて｜Menu_TALKNONE
+	＠スクリプト：\n[half]
+	＠半分メニュー：戻る｜OpenMenu
+	＠半分メニュー：閉じる｜Menu_CloseNoTalk
+	">>
+}
+
+//-----------------------------
+TalkIntervalFooter
+{
+	C_CRLF
+	--
+	<<"
+	＠改行多めメニュー：戻る｜Menu_TALKINTERVAL
+	＠メニュー：閉じる｜Menu_CloseNoTalk
+	">>
+}
+
+//-----------------------------
+TalkIntervalMaxTalk
+{
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"そんなに喋ることなどないぞ？"
+		}
+		when 'わ' {
+			"そんなにぺらぺら喋るなんて、ちょっと苦しいわ…"
+		}
+		when 'です' {
+			"そんな、うるさいくらいなんて、無理です…"
+		}
+		when 'よ' {
+			"そんなに喋るなんて、さすがに無理よ…"
+		}
+		when 'デース' {
+			"喋りすぎデース…無茶振りしないでくだサーイ。"
+		}
+		when 'や' {
+			"そんなマシンガントークできるほどネタないで。"
+		}
+		when 'だよ' {
+			"うん、うるさいくらいか、厳しいな。"
+		}
+		when 'なのです' {
+			"頑張ってたくさん喋るのです。"
+		}
+		when 'じゃ' {
+			"そこまで喋る話があると思うのか？難儀じゃの…"
+		}
+		when 'でち' {
+			"ちょっと喋りすぎなのでち。"
+		}
+	}
+}
+Menu_TALKMAX
+{
+	//---- うるさく話す(15秒間隔)
+	aitalkinterval = 15
+	"秘書艦４：%(MenuHeader('freq'))％（TalkIntervalMaxTalk()）%(TalkIntervalFooter())"
+}
+
+//-----------------------------
+TalkIntervalNormalTalk
+{
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"喋ってみるぞ。"
+		}
+		when 'わ' {
+			"喋ってみるわ。"
+		}
+		when 'です' {
+			"喋ってみます。"
+		}
+		when 'よ' {
+			"喋ってみるよ。"
+		}
+		when 'デース' {
+			"喋るのデース。"
+		}
+		when 'や' {
+			"喋ってみるで。"
+		}
+		when 'だよ' {
+			"喋ってみるよ。"
+		}
+		when 'なのです' {
+			"喋ってみるのです。"
+		}
+		when 'じゃ' {
+			"喋ってみるのじゃ。"
+		}
+		when 'でち' {
+			"喋ってみるでち。"
+		}
+	}
+}
+Menu_TALKNORMAL
+{
+	//---- ふつうに話す(3分間隔)
+	aitalkinterval = 180
+	"秘書艦０：%(MenuHeader('freq'))3分間隔くらいで％（TalkIntervalNormalTalk()）%(TalkIntervalFooter())"
+}
+
+Menu_TALKPOOR
+{
+	//---- 静かに話す(5分間隔)
+	aitalkinterval = 300
+	"秘書艦６：%(MenuHeader('freq'))5分間隔くらいで％（TalkIntervalNormalTalk()）%(TalkIntervalFooter())"
+}
+
+//-----------------------------
+TalkIntervalNoneTalk
+{
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"わかった、黙っていよう…"
+		}
+		when 'わ' {
+			"わかった、静かにしてるわ…"
+		}
+		when 'です' {
+			"はい、少し静かにしていますね…"
+		}
+		when 'よ' {
+			"うん、喋らないようにするよ…"
+		}
+		when 'デース' {
+			"Shut up!デスカー。仕方ないですネー。"
+		}
+		when 'や' {
+			"喋ってなんぼやのに…あかんやん…"
+		}
+		when 'だよ' {
+			"あまり喋らないで、か…。分かったよ。"
+		}
+		when 'なのです' {
+			"はい、静かにしているのです。"
+		}
+		when 'じゃ' {
+			"ふむ、黙っているのじゃ。少し寂しいのぉ。"
+		}
+		when 'でち' {
+			"わかった、黙っているからね…。"
+		}
+	}
+}
+Menu_TALKNONE
+{
+	//---- 話さない
+	aitalkinterval = 0
+	"秘書艦４：%(MenuHeader('freq'))％（TalkIntervalNoneTalk()）%(TalkIntervalFooter())"
+}
+
+//---- 設定 ----------------------------------------------------------
+Menu_CONFIG
+{
+	<<"
+	＠設定：クイックセクション
+	榛名５：%(MenuHeader('config'))はい、設定も大丈夫です。
+	＠メニュー：見た目選択｜Menu_VIEW_SELECT
+	＃武装設定
+	＠メニューアイコン【 fs_flag_weapon  】：image/flag_on.png
+	＠改行多めメニュー【 直前            】：武装設定(対応艦のみ)　　　[ON]｜Menu_VIEW_WEAPON
+	＠メニューアイコン【!fs_flag_weapon  】：image/flag_off.png
+	＠改行多めメニュー【 直前            】：武装設定(対応艦のみ)　　　[OFF]｜Menu_VIEW_WEAPON
+	＃付属品設定
+	＠メニューアイコン【 fs_flag_option  】：image/flag_on.png
+	＠メニュー　　　　【 直前            】：付属品設定(対応艦のみ)　　[ON]｜Menu_VIEW_OPTION
+	＠メニューアイコン【!fs_flag_option  】：image/flag_off.png
+	＠メニュー　　　　【 直前            】：付属品設定(対応艦のみ)　　[OFF]｜Menu_VIEW_OPTION
+	＃エフェクト
+	＠メニューアイコン【!fs_flag_noeffect】：image/flag_on.png
+	＠メニュー　　　　【 直前            】：画面効果(揺れるなど)　　　[ON]｜Menu_VIEW_EFFECT
+	＠メニューアイコン【 fs_flag_noeffect】：image/flag_off.png
+	＠メニュー　　　　【 直前            】：画面効果(揺れるなど)　　　[OFF]｜Menu_VIEW_EFFECT
+	＃表示制限
+	＠メニューアイコン【 fs_limit_window 】：image/flag_on.png
+	＠メニュー　　　　【 直前            】：同時最大3艦までの表示制限 [ON]｜Menu_VIEW_LIMIT
+	＠メニューアイコン【!fs_limit_window 】：image/flag_off.png
+	＠メニュー　　　　【 直前            】：同時最大3艦までの表示制限 [OFF]｜Menu_VIEW_LIMIT
+	＃戻る
+	＠メニューアイコン：標準
+	＠スクリプト：\n[half]
+	＠半分メニュー：戻る｜OpenMenu
+	＠半分メニュー：閉じる｜Close_NoTalk
+	">>
+}
+
+Menu_VIEW_WEAPON
+{
+	fs_flag_weapon = ! fs_flag_weapon
+	Menu_CONFIG(1)
+}
+
+Menu_VIEW_OPTION
+{
+	fs_flag_option = ! fs_flag_option
+	Menu_CONFIG(1)
+}
+
+Menu_VIEW_LIMIT
+{
+	fs_limit_window = ! fs_limit_window
+	Menu_CONFIG(1)
+}
+
+Menu_VIEW_EFFECT
+{
+	fs_flag_noeffect = ! fs_flag_noeffect
+	Menu_CONFIG(1)
+}
+
+Menu_VIEW_SELECT
+{
+	OnFSShipListView('VIEW','',2)
+}
+
+OnFSLVVIEWMessage
+{
+	_v = <<"
+	霧島５：%(MenuHeader('view'))艦娘さんの見た目を変えられます。
+	霧島：性格などは変わりませんのでご安心ください。
+	">>
+	
+	ProcessSpecialSyntax(_v)
+}
+
+OnFSLVVIEWMessage2
+{
+	_v = <<"
+	霧島５：%(MenuHeader('view'))選択肢にマウスをしばらく重ねると、表示が変わります。
+	">>
+	
+	ProcessSpecialSyntax(_v)
+}
+
+//---- 任務数取器 ----------------------------------------------------------
+Menu_COUNTER_Talk
+{
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"さあ、任務を遂行しようか。"
+		}
+		when 'わ' {
+			"任務はちゃんとやるのよ？"
+		}
+		when 'です' {
+			"さあ、任務を進めましょう。"
+		}
+		when 'よ' {
+			"任務、ちゃんとやってね。"
+		}
+		when 'デース' {
+			"ミッションを進めるのデース！"
+		}
+		when 'や' {
+			"任務、ちゃんと進めてや？"
+		}
+		when 'だよ' {
+			"任務を遂行しよう。"
+		}
+		when 'なのです' {
+			"任務を進めるのです。"
+		}
+		when 'じゃ' {
+			"任務を進めるのじゃ。"
+		}
+		when 'でち' {
+			"任務を進めるでち。"
+		}
+	}
+}
+Menu_COUNTER
+{
+	_v = <<"
+	秘書艦５：%(MenuHeader('counter'))％（Menu_COUNTER_Talk()）
+	">>
+	_head = ウエイト消去(ProcessSpecialSyntax(_v))
+	
+	'\b[2]\_q\![set,choicetimeout,0]' + _head
+	--
+	if TOINT(fs_counter_mode) == 0 {
+		Menu_COUNTER_MODEA()
+	}
+	elseif TOINT(fs_counter_mode) == 1 {
+		Menu_COUNTER_MODEB()
+	}
+	else {
+		Menu_COUNTER_MODEC()
+	}
+	--
+	_v = <<"
+	＠スクリプト：\f[default]\_l[0,350]
+	＠半分メニュー：デイリー任務リセット｜FSCounterScriptResetDaily
+	＠半分メニュー：任務全リセット(月曜)｜FSCounterScriptResetWeekly
+	＠スクリプト：\n[half]
+	＠半分メニュー：戻る｜OpenMenu
+	＠半分メニュー：閉じる｜Close_NOTALK
+	">>
+	ウエイト消去(ProcessSpecialSyntax(_v))
+}
+
+Menu_COUNTER_MODEA
+{
+	_y = 37
+	_add_y = 40
+	
+	'\_l[240,14]\__q[OnFSCounterScriptMode,1]\_b[image/mission_button_a.png,inline]\__q'
+	--
+	if TOINT(fs_mission_count_daily_destroy) < 1 {
+		FSCounterScript(_y,'','敵艦隊撃破','どこでも1回勝利','daily_destroy',1,1)
+	}
+	elseif TOINT(fs_mission_count_daily_destroy_main) < 1 {
+		FSCounterScript(_y,'','敵艦隊主力撃破','どこでも1回勝利','daily_destroy_main',1,1)
+	}
+	elseif TOINT(fs_mission_count_daily_yusou) < 3 {
+		FSCounterScript(_y,'','補給艦3隻','補給+輸送艦3隻','daily_yusou',3,4)
+	}
+	elseif TOINT(fs_mission_count_daily_south_west) < 5 {
+		FSCounterScript(_y,'','南西諸島制海権','2-1～4ボス5回勝','daily_south_west',5,1)
+	}
+	else {
+		FSCounterScript(_y,'','敵潜水艦制圧','潜水艦6隻','daily_submarine',6,5)
+	}
+	_y += _add_y
+	--
+	if TOINT(fs_mission_count_daily_destroy) >= 1 {
+		_d = day() % 10
+		if (_d == 0) || (_d == 3) || (_d == 7) {
+			FSCounterScript(_y,'','敵空母3隻','軽+正規空母3隻','daily_sp_air',3,3)
+			_y += _add_y
+		}
+		elseif (_d == 2) || (_d == 8) {
+			FSCounterScript(_y,'','敵輸送船団','補給+輸送艦5隻','daily_sp_supply',5,4)
+			_y += _add_y
+		}
+	}
+	--
+	if TOINT(fs_mission_count_daily_destroy_main) >= 1 {
+		FSCounterScript(_y,'','敵艦隊10回','どこでも10回戦闘','daily_ten',10,1)
+		_y += _add_y
+	}
+	--
+	if TOINT(fs_mission_count_dailyalt_destroy_main) >= 1 {
+		if TOINT(fs_mission_count_a_gou) < 24 {
+			FSCounterScript(_y,'aw','あ号作戦','ボス24回+α','a_gou',24,1)
+		}
+		elseif TOINT(fs_mission_count_ro_gou) < 50 {
+			FSCounterScript(_y,'aw','ろ号作戦','補給+輸送艦50隻','ro_gou',50,4)
+		}
+		else {
+			FSCounterScript(_y,'aw','海上輸送路','1-5A勝を3回','sealane2',3,1)
+		}
+		_y += _add_y
+		--
+		FSCounterScript(_y,'aw','海上通商破壊','補給+輸送艦20回','raiding',20,4)
+		_y += _add_y
+	}
+	--
+	if TOINT(fs_mission_count_dailyalt_yusou) >= 3 {
+		if TOINT(fs_mission_count_i_gou) < 20 {
+			FSCounterScript(_y,'aw','い号作戦','軽+正規空母20隻','i_gou',20,3)
+		}
+		elseif TOINT(fs_mission_count_sealane) < 15 {
+			FSCounterScript(_y,'aw','海上護衛戦','潜水艦15隻','sealane',15,5)
+		}
+		else {
+			if TOINT(fs_mission_count_east_boss) < 12 {
+				FSCounterScript(_y,'aw','東方艦隊撃滅','4海域ボス12回勝','east_boss',12,1)
+			}
+			elseif TOINT(fs_mission_count_east_boss_final) < 1 {
+				FSCounterScript(_y,'aw','東方中枢艦隊','4-4ボス1回勝','east_boss_final',1,1)
+			}
+			else {
+				FSCounterScript(_y,'aw','南方珊瑚諸島','5-2ボス2回S','south_boss',2,1)
+			}
+			_y += _add_y
+			--
+			FSCounterScript(_y,'aw','北方艦隊主力','3-3/4ボス5回S','west_boss',5,1)
+		}
+		_y += _add_y
+	}
+}
+
+Menu_COUNTER_MODEB
+{
+	_y = 37
+	_add_y = 40
+	
+	'\_l[240,14]\__q[OnFSCounterScriptMode,2]\_b[image/mission_button_b.png,inline]\__q'
+	--
+	if TOINT(fs_mission_count_daily_p_first) < 3 {
+		FSCounterScript(_y,'p','演習練度向上','演習を3回やる','daily_p_first',3,1)
+	}
+	else {
+		FSCounterScript(_y,'p','演習他提督圧倒','演習で5回勝利','daily_p_second',5,1)
+	}
+	_y += _add_y
+	--
+	if TOINT(fs_mission_count_dailyalt_p_first) >= 3 {
+		FSCounterScript(_y,'pw','大規模演習','演習で20回勝利','p_big',20,1)
+		_y += _add_y
+	}
+	--
+	if TOINT(fs_mission_count_daily_l_first) < 3 {
+		FSCounterScript(_y,'l','遠征を3回成功','遠征3回成功','daily_l_first',3,3)
+	}
+	else {
+		FSCounterScript(_y,'l','遠征を10回成功','遠征10回成功','daily_l_second',10,3)
+	}
+	_y += _add_y
+	--
+	FSCounterScript(_y,'lw','大規模遠征','遠征を30回成功','l_big',30,3)
+	_y += _add_y
+	--
+	if TOINT(fs_mission_count_l_south_first) < 1 {
+		FSCounterScript(_y,'l','南方輸送作戦','東京急行系成功','l_south_first',1,1)
+	}
+	else {
+		FSCounterScript(_y,'l','南方鼠輸送継続','東京急行系7回成功','l_south_second',7,2)
+	}
+	_y += _add_y
+}
+
+Menu_COUNTER_MODEC
+{
+	_y = 37
+	_add_y = 40
+	
+	'\_l[240,14]\__q[OnFSCounterScriptMode,0]\_b[image/mission_button_c.png,inline]\__q'
+	--
+	if TOINT(fs_mission_count_daily_s_first) < 5 {
+		FSCounterScript(_y,'s','艦隊大整備','入渠5回','daily_s_first',5,4)
+	}
+	else {
+		FSCounterScript(_y,'s','艦隊酒保祭り','補給15回','daily_s_second',15,5)
+	}
+	_y += _add_y
+	--
+	if TOINT(fs_mission_count_daily_w_1) < 1 {
+		FSCounterScript(_y,'w','新装備開発','開発1回','daily_w_1',1,1)
+	}
+	elseif TOINT(fs_mission_count_daily_w_2) < 1 {
+		FSCounterScript(_y,'w','新造艦建造','建造1回','daily_w_2',1,1)
+	}
+	elseif TOINT(fs_mission_count_daily_w_3) < 3 {
+		FSCounterScript(_y,'w','開発集中強化','開発3回','daily_w_3',3,3)
+	}
+	elseif TOINT(fs_mission_count_daily_w_4) < 3 {
+		FSCounterScript(_y,'w','建造艦隊強化','建造3回','daily_w_4',3,3)
+	}
+	else {
+		FSCounterScript(_y,'w','軍縮条約対応','解体2回','daily_w_5',2,2)
+	}
+	_y += _add_y
+	--
+	if TOINT(fs_mission_count_daily_w_4) >= 3 {
+		FSCounterScript(_y,'w','装備改修強化','改修工廠1回','daily_w_6',1,1)
+		_y += _add_y
+	}
+	--
+	if TOINT(fs_mission_count_sealane) >= 15 {
+		FSCounterScript(_y,'ww','資源の再利用','装備廃棄24回','w_dispose',24,5)
+		_y += _add_y
+	}
+	--
+	FSCounterScript(_y,'k','近代化改修','近代化改修2回','daily_k_first',2,2)
+	_y += _add_y
+	--
+	if TOINT(fs_mission_count_dailyalt_k_first) >= 2 {
+		FSCounterScript(_y,'kw','改修を進め戦備','近代化改修15回','k_second',15,5)
+	}
+}
+
+OnFSCounterScriptMode
+{
+	fs_counter_mode = TOINT(reference[0])
+	'\C\_q\0\c' + REPLACE(Menu_COUNTER(),'\_q','')
+}
+
+FSCounterScriptResetWeekly
+{
+	<<"
+	提督３：%(MenuHeader('counter'))任務カウントを全てリセットするぞ？
+	提督：本当にいいんだな？
+	＠改行多めメニュー：そうだ、リセットしてくれ｜FSCounterScriptResetWeekly2
+	＠スクリプト：\n[half]
+	＠半分メニュー：戻る｜OpenMenu
+	＠半分メニュー：閉じる｜Close_NOTALK
+	">>
+}
+
+FSCounterScriptResetWeekly2
+{
+	ERASEVAR(GETVARLIST('fs_mission_count_'))
+	'\C\_q\0\c' + REPLACE(Menu_COUNTER(),'\_q','')
+}
+
+FSCounterScriptResetDaily
+{
+	ERASEVAR(GETVARLIST('fs_mission_count_daily_'))
+	'\C\_q\0\c' + REPLACE(Menu_COUNTER(),'\_q','')
+}
+
+FSCounterScript
+{
+	_y = _argv[0]
+	_header = _argv[1]
+	_title = _argv[2]
+	_text = _argv[3]
+	_id = _argv[4]
+	_max = _argv[5]
+	_add = _argv[6]
+	
+	_var = TOINT(EVAL("fs_mission_count_%(_id)"))
+	
+	"\_l[0,%(_y+0)]"
+	--
+	if _var == 0 {
+		"\_b[image/mission_a.png,inline]"
+	}
+	elseif _var == _max {
+		"\_b[image/mission_c.png,inline]"
+	}
+	else {
+		"\_b[image/mission_b.png,inline]"
+	}
+	--
+	if _var < _max {
+		"\_l[264,%(_y+23)]\__q[OnFSCounterScript,%(_max),%(_id),%(_max)]\_b[image/mission_button_complete.png,inline]\__q"
+		--
+		if _var >= 1 {
+			"\_l[282,%(_y+23)]\__q[OnFSCounterScript,-1,%(_id),%(_max)]\_b[image/mission_button_minus.png,inline]\__q"
+		}
+	}
+	--
+	if STRLEN(_header) {
+		"\_l[0,%(_y+0)]\_b[image/mission_head_%(_header).png,inline]"
+	}
+	--
+	"\_l[20,%(_y+6)]\f[height,14]%(_title)\f[height,12]"
+	--
+	"\_l[127,%(_y+8)]%(_text)(%(_var)/%(_max))"
+	--
+	if (_var < _max) && (_var > 0) {
+		"\_l[269,%(_y+7)]\f[height,13]\f[bold,true]\f[color,#ffffff]%(STRFORM('$02d',_var*100/_max))％"
+	}
+	--
+	"\f[default]"
+	--
+	if _var > 0 {
+		"\_l[20,%(_y+26)]\_b[image/mission_bar.png,inline,--clipping=0 0 %(STRFORM('$02d',_var*100/_max)) 9]"
+	}
+	--
+	if _var < _max {
+		"\f[height,14]"
+		--
+		_str = ''
+		if _add == 1 {
+			_str += "\_l[127,%(_y+24)]\q[やりました,OnFSCounterScript,1,%(_id),%(_max)]"
+		}
+		else {
+			for _i = 1 ; _i <= _add ; _i++ {
+				_str += "\_l[%(127+((_i-1)*26)),%(_y+24)]\q[＋%(_i),OnFSCounterScript,%(_i),%(_id),%(_max)]"
+			}
+		}
+		_str
+	}
+}
+
+OnFSCounterScript
+{
+	_add = TOINT(reference[0])
+	_id  = reference[1]
+	_max = TOINT(reference[2])
+	
+	_var_name = "fs_mission_count_%(_id)"
+	
+	_var = TOINT(EVAL(_var_name))
+	_var += _add
+	
+	if _var > _max {
+		_var = _max
+	}
+
+	void EVAL("%(_var_name) = %(_var)")
+	
+	_var_name_2 = REPLACE(_var_name,'daily_','dailyalt_')
+	_alt = TOINT(EVAL(_var_name_2))
+	if _alt < _var {
+		void EVAL("%(_var_name_2) = %(_var)")
+	}
+	
+	'\C\_q\0\c' + REPLACE(Menu_COUNTER(),'\_q','')
+}
+
+//---- 任務数取器 ----------------------------------------------------------
+Menu_IMPROVE_Talk
+{
+	case 語尾遅延評価提督() {
+		when 'だ' {
+			"今日改修できるのはこれだ。"
+		}
+		when 'わ' {
+			"今日改修できるのはこれだわ。"
+		}
+		when 'です' {
+			"今日改修できるのはこちらです。"
+		}
+		when 'よ' {
+			"今日改修できるのはこれよ。"
+		}
+		when 'デース' {
+			"Today's改修メニューデース！"
+		}
+		when 'や' {
+			"今日改修できるのはこれやで。"
+		}
+		when 'だよ' {
+			"今日改修できるのはこれだよ。"
+		}
+		when 'なのです' {
+			"今日改修できるのはこれなのです。"
+		}
+		when 'じゃ' {
+			"今日改修できるのはこれじゃ。"
+		}
+		when 'でち' {
+			"今日改修できるのはこれでち。"
+		}
+	}
+}
+
+Menu_IMPROVE
+{
+	_scr_all = ''
+	
+	_v = <<"
+	秘書艦５：%(MenuHeader('improve'))％（Menu_IMPROVE_Talk()）
+	">>
+	_head = ウエイト消去(ProcessSpecialSyntax(_v))
+	
+	_scr_all += '\b[2]\_q\![set,choicetimeout,0]' + _head
+	_scr_all += "\n\n[half]\f[bold,true]%(GetDOWSlot())曜日\f[bold,default]の改修可能リスト：マウスオーバーで詳細表示"
+	--
+	_arr = Menu_IMPROVE_MakeArray()
+	
+	_scr = '\n\n[half]'
+	_n = ARRAYSIZE(_arr)
+	_add_return = 0
+	_last_type = -1
+	_count = 0
+	
+	for _i = 0 ; _i < _n ; _i++ {
+		_row_arr = SPLIT(_arr[_i],'|')
+		
+		_type = 0
+		_insert_text = ''
+		
+		if '主砲' _in_ _row_arr[0] {
+			_insert_text += '\f[color,#990000]■\f[color,default]'
+			_type = 1
+		}
+		elseif '副砲' _in_ _row_arr[0] {
+			_insert_text += '\f[color,#999900]■\f[color,default]'
+			_type = 2
+		}
+		elseif '魚雷' _in_ _row_arr[0] {
+			_insert_text += '\f[color,#0000CC]■\f[color,default]'
+			_type = 3
+		}
+		elseif '電探' _in_ _row_arr[0] {
+			_insert_text += '\f[color,#BB8800]■\f[color,default]'
+			_type = 4
+		}
+		elseif ('ソナー' _in_ _row_arr[0]) || ('爆雷' _in_ _row_arr[0]) {
+			_insert_text += '\f[color,#0099AA]■\f[color,default]'
+			_type = 5
+		}
+		elseif '弾' _in_ _row_arr[0] {
+			_insert_text += '\f[color,#CC3366]■\f[color,default]'
+			_type = 6
+		}
+		elseif ('機銃' _in_ _row_arr[0]) || ('高射' _in_ _row_arr[0]) {
+			_insert_text += '\f[color,#009900]■\f[color,default]'
+			_type = 7
+		}
+		elseif '探照' _in_ _row_arr[0] {
+			_insert_text += '\f[color,#CC4400]■\f[color,default]'
+			_type = 8
+		}
+		else {
+			_insert_text += '■'
+		}
+		_count += 1
+		
+		if _row_arr[2] == '-' {
+			_insert_text += エスケープ( SHIORI3FW.MakeJustText(_row_arr[1],21) )
+		}
+		else {
+			_insert_text += '\_a[アンカーツールチップ,' + REPLACE(エスケープ(_row_arr[2]),'／','\n') + ']' + エスケープ( SHIORI3FW.MakeJustText(_row_arr[1],21) ) + '\_a'
+		}
+		
+		if (_last_type >= 0) && (_last_type != _type) {
+			if _add_return == 0 {
+				_scr += '\n\n[25]'
+				_count = 1
+			}
+			else {
+				_scr += '\n[25]'
+			}
+		}
+		
+		if _count >= 2 {
+			_add_return = 1
+			_insert_text += '\n'
+			_count = 0
+		}
+		else {
+			_add_return = 0
+		}
+		
+		_last_type = _type
+		
+		_scr += _insert_text
+	}
+	
+	if _add_return != 0 {
+		_scr = SUBSTR(_scr,0,STRLEN(_scr)-2)
+	}
+	_scr += '\n\n[half]'
+	_scr_all += _scr
+	--
+	_v = <<"
+	＠スクリプト：出典：\_a[http://wikiwiki.jp/kancolle/?%B2%FE%BD%A4%B9%A9%BE%B3]艦隊これくしょん -艦これ- 攻略wiki\_a\n[half]
+	＠半分メニュー：戻る｜OpenMenu
+	＠半分メニュー：閉じる｜Close_NOTALK
+	">>
+	_scr_all += ウエイト消去(ProcessSpecialSyntax(_v))
+	
+	'＠スクリプト：' + REPLACE(_scr_all,C_CRLF,'') + C_CRLF
+}
+
+Menu_IMPROVE_MakeArray
+{
+	_val = <<'
+|~小&br;口&br;径&br;主&br;砲|[[12.7cm連装砲]]|〇|〇|〇|〇|〇|〇|〇|-||
+|~|[[12.7cm連装砲B型改二]]|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|夕立&color(red){改二};&br;綾波&color(red){改二};||
+|~|[[10cm高角砲＋高射装置]]|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|秋月|消費装備:[[10cm連装高角砲]]|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|照月|~|
+|~中&br;口&br;径&br;主&br;砲|[[14cm単装砲]]|〇|〇|〇|〇|〇|〇|〇|-||
+|~|[[14cm連装砲]]|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|夕張||
+|~|[[15.2cm連装砲]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|阿賀野|更新消費:[[22号対水上電探]]|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|能代|~|
+|~|~|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|矢矧|~|
+|~|[[15.2cm連装砲改]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|矢矧|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[15.2cm連装砲]]|
+|~|~|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|酒匂|~|
+|~|[[15.5cm三連装砲]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|最上||
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|大淀||
+|~|[[20.3cm連装砲]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|青葉||
+|~|~|〇|〇|〇|〇|〇|〇|〇|衣笠||
+|~|[[20.3cm(2号)連装砲]]|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|妙高||
+|~|[[20.3cm(3号)連装砲]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|三隈||
+|~大&br;口&br;径&br;主&br;砲|[[35.6cm連装砲]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|扶桑||
+|~|[[38cm連装砲]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|Bismarck|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[35.6cm連装砲]]&br;更新消費:[[41cm連装砲]]|
+|~|[[38cm連装砲改]]|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|Bismarck|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[41cm連装砲]]|
+|~|[[381mm／50 三連装砲]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|Littorio|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[35.6cm連装砲]]&br;更新消費:[[25mm連装機銃]]|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|Roma|~|
+|~|[[381mm／50 三連装砲改]]|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|Littorio|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[41cm連装砲]]|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|Roma|~|
+|~|[[41cm連装砲]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|長門|&color(Teal){初期};の改修から消費装備が必要|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|陸奥|~|
+|~|[[試製46cm連装砲]]|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|大和|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[41cm連装砲]]|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|武蔵|~|
+|~|[[46cm三連装砲]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|大和|&color(Teal){初期};の改修から消費装備が必要|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|武蔵|~|
+|~|[[試製51cm連装砲]]|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|大和改|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[46cm三連装砲]]|
+|~|~|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|武蔵改|~|
+|~副&br;砲|[[90mm単装高角砲]]|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|Littorio|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[10cm連装高角砲]]|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|Roma|~|
+|~|[[15.2cm単装砲]]|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|阿賀野||
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|金剛|~|
+|~|~|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|山城|~|
+|~|[[OTO 152mm三連装速射砲]]|〇|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|Littorio|消費装備:[[15.5cm三連装砲]]|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|Roma|~|
+|~魚&br;雷|[[61cm三連装魚雷]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|吹雪/吹雪改||
+|~|~|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|叢雲|~|
+|~|[[61cm三連装(酸素)魚雷]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|吹雪&color(red){改二};|消費装備:[[61cm三連装魚雷]]&br;更新消費:[[61cm四連装魚雷]]|
+|~|[[61cm四連装魚雷]]|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|-||
+|~|[[61cm四連装(酸素)魚雷]]|〇|〇|〇|〇|〇|〇|〇|大井, 北上||
+|~|[[61cm五連装(酸素)魚雷]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|島風||
+|~電&br;探|[[13号対空電探]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|時雨&color(red){改二};|更新消費:[[21号対空電探]]|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|五十鈴&color(red){改二};|~|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|秋月|~|
+|~|~|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|照月|~|
+|~|[[13号対空電探改]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|磯風&color(red){改};|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[13号対空電探]]|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|初霜&color(red){改二};|~|
+|~|~|〇|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|雪風|~|
+|~|[[22号対水上電探]]|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|日向||
+|~|~|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|夕雲|~|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|島風|~|
+|~|[[22号対水上電探改四]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|妙高&color(red){改二};|&color(Teal){初期};の改修から消費装備が必要&br;消費装備(&color(Teal){初期};～):[[22号対水上電探]]&br;消費装備(&color(Teal){★6};～ ):[[22号対水上電探改四]]|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|羽黒&color(red){改二};|~|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|金剛&color(red){改二};|~|
+|~|[[21号対空電探]]|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|伊勢||
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|日向|~|
+|~|[[21号対空電探改]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|大和|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[21号対空電探]]|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|武蔵|~|
+|~|[[32号対水上電探]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|伊勢|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[22号対水上電探]]&br;更新消費:[[32号対水上電探]]|
+|~|~|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|日向|~|
+|~|[[32号対水上電探改]]|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|伊勢|&color(Teal){初期};の改修から消費装備が必要&br;消費装備(&color(Teal){初期};～):[[22号対水上電探]]&br;消費装備(&color(Teal){★6};～ ):[[32号対水上電探]]|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|日向|~|
+|~ソ&br;ナ&br;｜|[[九三式水中聴音機]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|夕張||
+|~|~|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|五十鈴&color(red){改二};|~|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|香取|~|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|時雨&color(red){改二};|~|
+|~|[[三式水中探信儀]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|夕張||
+|~|~|〇|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|五十鈴&color(red){改二};|~|
+|~|[[四式水中聴音機]]|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|香取&color(red){改};||
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|五十鈴&color(red){改二};|~|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|秋月|~|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|照月|~|
+|~爆&br;雷|[[九四式爆雷投射機]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|-||
+|~|[[三式爆雷投射機]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|五十鈴&color(red){改二};||
+|~対&br;艦&br;強&br;化&br;弾|[[九一式徹甲弾]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|比叡||
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇| 霧島|~|
+|~|[[一式徹甲弾]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|金剛|&color(Teal){初期};の改修から消費装備が必要&br;消費装備(&color(Teal){初期};～):[[九一式徹甲弾]]&br;消費装備(&color(Teal){★6}; ～):[[一式徹甲弾]]|
+|~|~|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|榛名|~|
+|~対&br;空&br;機&br;銃|[[25mm連装機銃]]|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|五十鈴&color(red){改二};||
+|~|[[25mm三連装機銃]]|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|五十鈴&color(red){改二};|摩耶/摩耶改は更新不可|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|摩耶/摩耶改|~|
+|~|~|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|摩耶&color(red){改二};|~|
+|~高&br;射&br;装&br;置|[[91式高射装置]]|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|摩耶, 秋月|消費装備:[[12.7cm連装高角砲]]&br;更新消費:[[10cm連装高角砲]]|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|照月|~|
+|~|[[94式高射装置]]|〇|〇|〇|〇|〇|〇|〇|秋月, 照月|消費装備:[[10cm連装高角砲]]&br;更新消費:[[10cm連装高角砲]]|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|吹雪&color(red){改二};|~|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|摩耶&color(red){改二};|消費装備:[[12.7cm連装高角砲]]&br;更新消費:[[12.7cm連装高角砲]]|
+|~探&br;照&br;灯|[[探照灯]]|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|暁|更新消費:[[熟練見張員]]|
+|~|~|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|神通|~|
+|~|~|BGCOLOR(#eee):×|〇|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|青葉, 綾波|~|
+|~|[[96式150cm探照灯]]|〇|〇|BGCOLOR(#eee):×|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|比叡|&color(Teal){初期};の改修から消費装備が必要&br;消費装備:[[探照灯]]|
+|~|~|BGCOLOR(#eee):×|BGCOLOR(#eee):×|〇|〇|〇|〇|BGCOLOR(#eee):×|霧島|~|
+	'>>
+	
+	_arr1 = SPLIT(_val,C_CRLF)
+	
+	_arr2 = IARRAY()
+	_get_col = GETTIME[3] + 2
+	
+	_table_txt_last = IARRAY()
+	_table_disp_last = IARRAY()
+	_last_name = ''
+	_last_ship = ''
+	
+	foreach _arr1 ; _a_row {
+		_a_row = REPLACE(_a_row,'[[','')
+		_a_row = REPLACE(_a_row,']]','')
+		_a_row = RE_REPLACEEX(_a_row,'&[a-z][a-z]+?\(.+?\)\{(.+?)\};','$1')
+		_a_row = RE_REPLACEEX(_a_row,'&[a-z][a-z]+?\(.+?\);','')
+		_a_row = RE_REPLACEEX(_a_row,'BGCOLOR\(.+?\):','')
+		_a_row = SUBSTR(_a_row,1,STRLEN(_a_row)-2)
+		_table_txt = SPLIT(_a_row,'|')
+		_table_txt[0] = REPLACE(_table_txt[0],'&br;','')
+		_table_txt[0] = REPLACE(_table_txt[0],'｜','ー')
+		
+		_n = ARRAYSIZE(_table_txt)
+		if ARRAYSIZE(_table_txt_last) > 0 {
+			for _i = 0 ; _i < _n ; _i++ {
+				if _table_txt[_i] == '~' {
+					_table_txt[_i] = _table_txt_last[_i]
+				}
+			}
+		}
+		for _i = 0 ; _i < _n ; _i++ {
+			_table_txt[_i] = REPLACE(_table_txt[_i],'~','')
+		}
+		
+		if _table_txt[_get_col] == '×' {
+			_table_txt_last = _table_txt
+			continue
+		}
+		
+		if STRLEN(_last_name) < 1 {
+			_last_name = _table_txt[1]
+		}
+		
+		if _last_name != _table_txt[1] {
+			_arr2 ,= "%(_table_disp_last[0])|%(_table_disp_last[1])|%(_last_ship)"
+			_last_ship = ''
+			_last_name = _table_txt[1]
+		}
+		
+		if STRLEN(_last_ship) > 0 {
+			_last_ship += '／'
+		}
+		_last_ship += REPLACE(_table_txt[9],'&br;','・')
+		if STRLEN(_table_txt[10]) {
+			_last_ship += '：'
+			_last_ship += REPLACE(_table_txt[10],'&br;',' ')
+		}
+		
+		_table_txt_last = _table_txt
+		_table_disp_last = _table_txt
+	}
+	
+	if STRLEN(_last_ship) > 0 {
+		_arr2 ,= "%(_table_txt_last[0])|%(_table_txt_last[1])|%(_last_ship)"
+	}
+	
+	_arr2
+}
