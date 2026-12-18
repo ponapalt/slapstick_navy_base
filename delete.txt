@@ -47,3 +47,7 @@ shell/master/element/100/element008342.png
 shell/master/element/100/element008344.png
 shell/master/element/100/element008347.png
 shell/master/element/100/element008348.png
+ghost/master/yaya_config.txt
+ghost/master/system/yaya_shiori3.dic
+ghost/master/system/yaya_optional.dic
+ghost/master/system/yaya_compatible.dic
