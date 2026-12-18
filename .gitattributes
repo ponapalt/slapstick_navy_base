@@ -9,8 +9,6 @@
 *.dau binary
 *.zip binary
 
-# 元からある文書(readme と、同梱の SAORI の文書)は、文字コードも改行も変えない
-/readme.txt -text
-/slapstick_dock/readme.txt -text
+# 同梱の SAORI の文書は元からある文書なので、文字コードも改行も変えない
 /ghost/master/extension/** -text
 *.pna binary

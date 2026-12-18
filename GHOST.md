@@ -36,7 +36,7 @@
 - システム辞書（`ghost/master/system/`）: yaya-dic の submodule。`system_config.txt` が `system/yaya_base/` の `config.dic`、`shiori3.dic`、`optional.dic`、`lint.dic` を、順番を決めて読む。中は書き換えない（変更が要るなら上流の yaya-dic に提案する）。YAYA の設定辞書は `system/yaya_base/config.dic` で、ゴースト側に `yaya_config.txt` は無い
 - あやりりす（簡易記法）: `lilith_config.txt` が `aya_lilith_config.dic`、`aya_lilith.dic`、`aya_lilith_ex_config.dic`、`aya_lilith_ex.dic` を読む。設定は `aya_lilith_config.dic` と `aya_lilith_ex_config.dic`
 - あやりりす EX の設定（`aya_lilith_ex_config.dic`）: ヘッダは `\0` が `Ａ`、`\1` が `Ｂ`、以下 `Ｃ`〜`Ｊ`。標準表情は `\0` が 7400、`\1` が 100
-- 辞書の文字コードは UTF-8（BOM なし）、改行は LF（`.gitattributes` の `text=auto eol=lf`）。ただし `readme.txt` と `ghost/master/extension/` の同梱文書は、元の文字コード（Shift_JIS）と改行（CRLF）のまま（`.gitattributes` で `-text`）。`extension/` の SAORI（`effect.dll`、`scribble.dll` など）は古い Shift_JIS の DLL なので、`charset.extension` は Shift_JIS のまま
+- 辞書の文字コードは UTF-8（BOM なし）、改行は LF（`.gitattributes` の `text=auto eol=lf`）。`readme.txt`（ゴースト本体とバルーン）も UTF-8 にした。ただし `ghost/master/extension/` の同梱文書は、元の文字コード（Shift_JIS）と改行（CRLF）のまま（`.gitattributes` で `-text`）。`extension/` の SAORI（`effect.dll`、`scribble.dll` など）は古い Shift_JIS の DLL なので、`charset.extension` は Shift_JIS のまま
 
 ## イベントと辞書ファイルの対応
 
