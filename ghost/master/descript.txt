@@ -18,4 +18,5 @@ shiori,yaya.dll
 ballon,slapstick_dock
 
 homeurl,https://ponadocs.shillest.net/slapstick_navy_base/
+metainfo,https://ponadocs.shillest.net/slapstick_navy_base/.ukagaka/
 

@@ -1,0 +1,12 @@
+//meta info
+type,ghost
+name,鎮守府の不可思議な日常
+uuid,RF65+wNqPJJtmnQ4zlDRLw==
+sakura.name,秘書艦
+kero.name,愉快な艦娘たち
+has_terms,0
+craftman,Team "Debuggable Fleet"
+craftmanurl,http://navy.shillest.net/
+homeurl,https://ponadocs.shillest.net/slapstick_navy_base/
+languages,Japanese
+tags,fan-work,female

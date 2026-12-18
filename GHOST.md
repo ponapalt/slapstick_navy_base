@@ -96,4 +96,5 @@
 
 - `ghost/master/descript.txt` の `homeurl`、`yaya_string.txt` の `On_homeurl`、`slapstick_dock/descript.txt` の `homeurl`、`.ukagaka/descript.txt` の `homeurl` は、配布先 URL（上の「このゴーストについて」）をそろえる。ゴーストの起動中は `On_homeurl` が優先される
 - 以前の配布先（http://ms.shillest.net/ghost/slapstick_navy_base/ と http://ms.shillest.net/balloon/slapstick_dock/）から更新している利用者がいる。移るまでは、旧配布先の更新ファイルを残す（`references/workflows/pages.md` の「homeurl を移す」）。この作業はサーバ側の設定で、このリポジトリには含めない
+- metainfo（`.ukagaka/`）の UUID は、metainfo のフォルダの URL（https://ponadocs.shillest.net/slapstick_navy_base/.ukagaka/ ）から計算した。URL を変えたら計算し直す
 - 古い `ghost/master/descript.txt` の `ballon,slapstick_dock` は、`balloon` のつづりの誤りの可能性がある（直すとゴーストが slapstick_dock で始まるようになる。未対応）
